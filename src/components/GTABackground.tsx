@@ -16,7 +16,7 @@ export default function GTABackground({ theme: propTheme }: GTABackgroundProps) 
   const currentTheme = themeContext?.theme || propTheme || 'vice-ocean';
   const bgEffects = themeContext ? themeContext.bgEffects : true;
   const bgOverlay = themeContext ? themeContext.bgOverlay : 'none';
-  const activeWallpaper = themeContext?.wallpaper || '/Grand Theft Auto 6.jpg';
+  const activeWallpaper = themeContext?.wallpaper || '/gta_v_los_santos.jpg';
 
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
@@ -63,7 +63,7 @@ export default function GTABackground({ theme: propTheme }: GTABackgroundProps) 
 
   return (
     <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none select-none">
-      {/* Background Image (provided GTA VI or internet wallpaper) */}
+      {/* Background Image (GTA V Los Santos or custom internet wallpaper) */}
       <div
         className="absolute -inset-4 transition-transform duration-700 ease-out"
         style={{
@@ -75,7 +75,7 @@ export default function GTABackground({ theme: propTheme }: GTABackgroundProps) 
         <img
           key={activeWallpaper}
           src={activeWallpaper}
-          alt="GTA VI Vice City Skyline & Ocean"
+          alt="GTA V Los Santos Background"
           className="w-full h-full object-cover object-center filter brightness-[0.98] contrast-[1.05] transition-opacity duration-700"
           loading="eager"
         />

@@ -7,6 +7,8 @@ import {
   TextSize,
   WALLPAPERS,
   BgOverlayMode,
+  CARD_STYLES,
+  VisibleSections,
 } from '../context/ThemeContext';
 import config from '../data/config';
 
@@ -24,6 +26,13 @@ export default function ProfileModal() {
     setWallpaper,
     profileOpen,
     setProfileOpen,
+    cardStyle,
+    setCardStyle,
+    showProfileCard,
+    toggleProfileCard,
+    visibleSections,
+    toggleSectionVisibility,
+    resetSectionVisibility,
   } = useTheme();
 
   const [customUrl, setCustomUrl] = useState('');
@@ -174,7 +183,7 @@ export default function ProfileModal() {
                 </span>
               </div>
               <p className="text-xs text-gray-300 mb-3">
-                Select from high-resolution GTA VI ocean wallpapers from the internet or enter any custom image URL.
+                Select from authentic 1080p &amp; 4K GTA V Los Santos wallpapers or enter any custom image URL from the internet.
               </p>
 
               {/* Wallpaper Grid */}
@@ -240,7 +249,133 @@ export default function ProfileModal() {
               </form>
             </div>
 
-            {/* 3. TOKEN-BASED THEME SELECTOR */}
+            {/* 3. HERO PROFILE CARD DESIGN SELECTOR (GTA V HUD STYLES) */}
+            <div className="p-4 bg-black/60 border border-accent/40 rounded-none">
+              <div className="flex items-center justify-between mb-2">
+                <label className="font-hud text-sm font-bold text-accent tracking-wider flex items-center gap-2">
+                  <span>🪪</span> HERO PROFILE CARD DESIGN (HUD STYLE)
+                </label>
+                <span className="text-xs font-mono font-bold text-primary uppercase">
+                  ACTIVE: {CARD_STYLES.find((c) => c.id === cardStyle)?.name}
+                </span>
+              </div>
+              <p className="text-xs text-gray-300 mb-3">
+                Switch between 4 authentic GTA V styled card designs, from tactical heist dossier to character wheel or San Andreas ID.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {CARD_STYLES.map((c) => {
+                  const isSelected = cardStyle === c.id;
+                  return (
+                    <button
+                      key={c.id}
+                      onClick={() => setCardStyle(c.id)}
+                      className={`text-left p-3.5 border transition-all duration-300 flex items-start gap-3 relative ${
+                        isSelected
+                          ? 'border-accent bg-accent/20 shadow-lg shadow-accent/20 ring-1 ring-accent'
+                          : 'border-white/10 bg-black/40 hover:border-accent/50 hover:bg-black/60'
+                      }`}
+                    >
+                      <span className="text-2xl">{c.icon}</span>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="font-display font-bold text-sm text-white truncate">
+                            {c.name}
+                          </span>
+                          <span className="font-hud text-[9px] text-accent bg-accent/20 px-1.5 py-0.5 border border-accent/40 whitespace-nowrap">
+                            {c.badge}
+                          </span>
+                        </div>
+                        <p className="text-xs text-gray-300 mt-1 line-clamp-2">
+                          {c.description}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 4. PAGE DISPLAY & SHOW/HIDE CONTROLS */}
+            <div className="p-4 bg-black/60 border border-primary/40 rounded-none">
+              <div className="flex items-center justify-between mb-2">
+                <label className="font-hud text-sm font-bold text-accent tracking-wider flex items-center gap-2">
+                  <span>👁️</span> PAGE DISPLAY &amp; SHOW / HIDE OPTIONS
+                </label>
+                <button
+                  onClick={resetSectionVisibility}
+                  className="text-[10px] font-hud text-gray-400 hover:text-white underline"
+                >
+                  RESET ALL TO VISIBLE
+                </button>
+              </div>
+              <p className="text-xs text-gray-300 mb-3">
+                Customize your page by showing or hiding the hero profile card or any section.
+              </p>
+
+              {/* Hero Card Visibility Toggle */}
+              <div className="flex items-center justify-between p-3 bg-black/40 border border-accent/40 mb-3">
+                <div>
+                  <div className="font-display font-bold text-sm text-white flex items-center gap-2">
+                    <span>🪪</span> HERO PROFILE CARD (DOSSIER / HUD)
+                  </div>
+                  <div className="text-xs text-gray-300">
+                    {showProfileCard
+                      ? 'Visible on page (click to hide for full panoramic GTA V wallpaper)'
+                      : 'Hidden from page (pure cinematic Los Santos wallpaper view)'}
+                  </div>
+                </div>
+                <button
+                  onClick={toggleProfileCard}
+                  className={`px-3 py-1 font-hud text-xs font-bold border transition-colors ${
+                    showProfileCard
+                      ? 'border-green-400 bg-green-500/20 text-green-300'
+                      : 'border-yellow-400 bg-yellow-500/20 text-yellow-300'
+                  }`}
+                >
+                  {showProfileCard ? 'VISIBLE [ON]' : 'HIDDEN [OFF]'}
+                </button>
+              </div>
+
+              {/* Section Visibility Chips */}
+              <div>
+                <span className="block text-[11px] font-hud text-gray-300 mb-2">
+                  TOGGLE PAGE SECTIONS VISIBILITY:
+                </span>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  {(
+                    [
+                      { key: 'experience', label: 'Experience Missions' },
+                      { key: 'skills', label: 'Skills Arsenal' },
+                      { key: 'projects', label: 'Projects & Heists' },
+                      { key: 'learning', label: 'Certifications' },
+                      { key: 'about', label: 'Dossier Bio' },
+                      { key: 'contact', label: 'Contact Terminal' },
+                    ] as Array<{ key: keyof VisibleSections; label: string }>
+                  ).map((sec) => {
+                    const isVisible = visibleSections[sec.key];
+                    return (
+                      <button
+                        key={sec.key}
+                        onClick={() => toggleSectionVisibility(sec.key)}
+                        className={`p-2 text-left border text-xs font-hud transition-all flex items-center justify-between ${
+                          isVisible
+                            ? 'border-primary/60 bg-primary/20 text-white'
+                            : 'border-white/10 bg-black/40 text-gray-400 line-through'
+                        }`}
+                      >
+                        <span className="truncate">{sec.label}</span>
+                        <span className="font-mono text-[10px] ml-1">
+                          {isVisible ? '✓' : '✕'}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* 5. TOKEN-BASED THEME SELECTOR */}
             <div>
               <div className="flex items-center justify-between mb-3">
                 <label className="font-hud text-sm font-bold text-accent tracking-wider flex items-center gap-2">

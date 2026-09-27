@@ -15,7 +15,7 @@ import { ThemeProvider, useTheme } from './context/ThemeContext';
 
 function PortfolioApp() {
   const [isLoading, setIsLoading] = useState(true);
-  const { theme, setTheme } = useTheme();
+  const { theme, setTheme, visibleSections } = useTheme();
 
   // Loading screen timer (2.4s)
   useEffect(() => {
@@ -31,7 +31,7 @@ function PortfolioApp() {
 
   return (
     <div className="relative min-h-screen bg-background text-white transition-colors duration-300">
-      {/* GTA VI Real Image Background */}
+      {/* GTA V Real Image Background */}
       <GTABackground theme={theme} />
 
       {/* Main Content Area */}
@@ -39,12 +39,12 @@ function PortfolioApp() {
         <Header theme={theme} setTheme={setTheme} />
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6">
           <Hero />
-          <Experience />
-          <Skills />
-          <Projects />
-          <Learning />
-          <About />
-          <Contact />
+          {visibleSections.experience && <Experience />}
+          {visibleSections.skills && <Skills />}
+          {visibleSections.projects && <Projects />}
+          {visibleSections.learning && <Learning />}
+          {visibleSections.about && <About />}
+          {visibleSections.contact && <Contact />}
         </main>
         <Footer />
       </div>

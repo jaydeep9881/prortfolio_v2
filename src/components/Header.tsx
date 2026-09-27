@@ -27,19 +27,23 @@ export default function Header({ theme: propTheme, setTheme: propSetTheme }: Hea
     }
   };
 
-  const navLinks = [
-    { label: 'EXPERIENCE', href: '#experience' },
-    { label: 'SKILLS', href: '#skills' },
-    { label: 'PROJECTS', href: '#projects' },
-    { label: 'LEARNING', href: '#learning' },
-    { label: 'ABOUT', href: '#about' },
-    { label: 'CONTACT', href: '#contact' },
+  const allNavLinks = [
+    { label: 'EXPERIENCE', href: '#experience', id: 'experience' as const },
+    { label: 'SKILLS', href: '#skills', id: 'skills' as const },
+    { label: 'PROJECTS', href: '#projects', id: 'projects' as const },
+    { label: 'LEARNING', href: '#learning', id: 'learning' as const },
+    { label: 'ABOUT', href: '#about', id: 'about' as const },
+    { label: 'CONTACT', href: '#contact', id: 'contact' as const },
   ];
+
+  const navLinks = allNavLinks.filter(
+    (link) => !themeContext || themeContext.visibleSections[link.id]
+  );
 
   return (
     <header className="sticky top-0 z-50 backdrop-blur-xl bg-surface/90 border-b border-primary/40 shadow-lg shadow-black/40 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
-        {/* Left: GTA Vice City Logo / Callout */}
+        {/* Left: GTA Los Santos Logo / Callout */}
         <div className="flex items-center gap-3">
           <a href="#home" className="focus-ring group flex items-center gap-2.5">
             <span className="w-2.5 h-6 bg-accent transform -skew-x-12 group-hover:bg-primary transition-colors" />
@@ -48,7 +52,7 @@ export default function Header({ theme: propTheme, setTheme: propSetTheme }: Hea
                 {config.site.title}
               </span>
               <span className="font-hud text-[9px] uppercase tracking-widest text-accent/80 -mt-1 hidden sm:block">
-                VICE CITY // {themeContext?.currentThemeConfig.name.toUpperCase() || 'PORTFOLIO'}
+                LOS SANTOS // {themeContext?.currentThemeConfig.name.toUpperCase() || 'PORTFOLIO'}
               </span>
             </div>
           </a>
@@ -70,6 +74,25 @@ export default function Header({ theme: propTheme, setTheme: propSetTheme }: Hea
 
         {/* Right: Controls & Profile Trigger */}
         <div className="flex items-center gap-2 sm:gap-2.5">
+          {/* Quick Profile Card Show / Hide Toggle */}
+          {themeContext && (
+            <button
+              onClick={themeContext.toggleProfileCard}
+              title={`Card Visibility: ${themeContext.showProfileCard ? 'VISIBLE' : 'HIDDEN'} (Click to toggle)`}
+              aria-label="Toggle profile card visibility"
+              className={`hidden md:flex items-center gap-1.5 px-2.5 py-1.5 border font-hud text-xs font-bold transition-all ${
+                themeContext.showProfileCard
+                  ? 'border-accent/40 bg-black/40 text-accent hover:border-accent'
+                  : 'border-amber-400 bg-amber-500/20 text-amber-300 hover:border-amber-300'
+              }`}
+            >
+              <span>🪪</span>
+              <span className="font-mono text-[10px] tracking-wide">
+                CARD: {themeContext.showProfileCard ? 'ON' : 'OFF'}
+              </span>
+            </button>
+          )}
+
           {/* Quick Blue Overlay Removal Toggle */}
           {themeContext && (
             <button
