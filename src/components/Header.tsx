@@ -1,5 +1,15 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import {
+  Layers,
+  Palette,
+  Eye,
+  EyeOff,
+  FileDown,
+  Menu,
+  X,
+  Sparkles,
+} from 'lucide-react';
 import config from '../data/config';
 import { useTheme } from '../context/ThemeContext';
 
@@ -18,12 +28,12 @@ export default function Header({ theme: propTheme, setTheme: propSetTheme }: Hea
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const activeTheme = themeContext?.theme || propTheme || 'vice-ocean';
+  const activeTheme = themeContext?.theme || propTheme || 'los-santos';
   const cycleTheme = () => {
     if (themeContext) {
       themeContext.cycleTheme();
     } else if (propSetTheme) {
-      propSetTheme(activeTheme === 'dark' || activeTheme === 'vice-ocean' ? 'light' : 'dark');
+      propSetTheme(activeTheme === 'vice-light' || activeTheme === 'light' ? 'vice-dark' : 'vice-light');
     }
   };
 
@@ -41,101 +51,104 @@ export default function Header({ theme: propTheme, setTheme: propSetTheme }: Hea
   );
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-xl bg-surface/90 border-b border-primary/40 shadow-lg shadow-black/40 transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
-        {/* Left: GTA Los Santos Logo / Callout */}
+    <header className="sticky top-3 z-50 px-3 sm:px-6 transition-all duration-300">
+      <div className="max-w-6xl mx-auto glass-dock rounded-2xl px-4 sm:px-5 py-2.5 flex items-center justify-between shadow-2xl">
+        {/* Left: Brand Monogram & Status */}
         <div className="flex items-center gap-3">
-          <a href="#home" className="focus-ring group flex items-center gap-2.5">
-            <span className="w-2.5 h-6 bg-accent transform -skew-x-12 group-hover:bg-primary transition-colors" />
+          <a
+            href="#home"
+            className="group flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl p-1"
+          >
+            {/* Ambient Pulsing Brand Symbol */}
+            <div className="relative w-8 h-8 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg shadow-primary/30 group-hover:scale-105 transition-transform duration-300">
+              <Sparkles className="w-4 h-4 text-white animate-pulse" />
+              <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 rounded-full border-2 border-black" />
+            </div>
+
             <div className="flex flex-col">
-              <span className="font-display font-black text-xl sm:text-2xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-highlight group-hover:from-white group-hover:to-accent transition-all">
-                {config.site.title}
-              </span>
-              <span className="font-hud text-[9px] uppercase tracking-widest text-accent/80 -mt-1 hidden sm:block">
-                LOS SANTOS // {themeContext?.currentThemeConfig.name.toUpperCase() || 'PORTFOLIO'}
+              <div className="flex items-center gap-1.5">
+                <span className="font-display font-extrabold text-base sm:text-lg tracking-tight text-white group-hover:text-primary transition-colors">
+                  {config.site.title}
+                </span>
+                <span className="hidden xl:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-mono text-emerald-400 font-semibold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                  AVAILABLE
+                </span>
+              </div>
+              <span className="font-mono text-[9px] uppercase tracking-widest text-slate-400 -mt-0.5 hidden sm:block">
+                LOS SANTOS // {themeContext?.currentThemeConfig.name || 'FULL-STACK'}
               </span>
             </div>
           </a>
         </div>
 
-        {/* Middle: Desktop Navigation */}
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-7 text-xs font-hud font-bold tracking-widest">
+        {/* Center: Desktop Navigation Pills */}
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-1 bg-white/[0.03] border border-white/[0.06] rounded-full px-2 py-1">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="text-gray-300 hover:text-accent focus-ring py-1 relative group transition-colors"
+              className="text-slate-300 hover:text-white hover:bg-white/[0.08] px-3 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-200"
             >
               {link.label}
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-accent group-hover:w-full transition-all duration-300" />
             </a>
           ))}
         </nav>
 
-        {/* Right: Controls & Profile Trigger */}
-        <div className="flex items-center gap-2 sm:gap-2.5">
-          {/* Quick Profile Card Show / Hide Toggle */}
+        {/* Right: Modern Luxury Controls */}
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* Profile Card Visibility Toggle */}
           {themeContext && (
             <button
               onClick={themeContext.toggleProfileCard}
-              title={`Card Visibility: ${themeContext.showProfileCard ? 'VISIBLE' : 'HIDDEN'} (Click to toggle)`}
+              title={`Profile Card: ${themeContext.showProfileCard ? 'VISIBLE' : 'HIDDEN'} (Click to toggle)`}
               aria-label="Toggle profile card visibility"
-              className={`hidden md:flex items-center gap-1.5 px-2.5 py-1.5 border font-hud text-xs font-bold transition-all ${
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-mono font-medium transition-all duration-200 ${
                 themeContext.showProfileCard
-                  ? 'border-accent/40 bg-black/40 text-accent hover:border-accent'
-                  : 'border-amber-400 bg-amber-500/20 text-amber-300 hover:border-amber-300'
+                  ? 'border-primary/40 bg-primary/10 text-primary hover:bg-primary/20'
+                  : 'border-slate-700 bg-black/40 text-slate-400 hover:text-slate-200'
               }`}
             >
-              <span>🪪</span>
-              <span className="font-mono text-[10px] tracking-wide">
+              <Layers className="w-3.5 h-3.5" />
+              <span className="hidden md:inline text-[11px]">
                 CARD: {themeContext.showProfileCard ? 'ON' : 'OFF'}
               </span>
             </button>
           )}
 
-          {/* Quick Blue Overlay Removal Toggle */}
+          {/* Background Tint Toggle (Removes Blue / Color Layer) */}
           {themeContext && (
             <button
               onClick={themeContext.toggleBgOverlay}
-              title={`Blue Overlay: ${themeContext.bgOverlay.toUpperCase()} (Click to toggle / remove blue tint layer)`}
+              title={`Wallpaper Tint: ${themeContext.bgOverlay.toUpperCase()} (Click to toggle)`}
               aria-label="Toggle background overlay"
-              className={`hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 border font-hud text-xs font-bold transition-all ${
+              className={`hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-mono font-medium transition-all duration-200 ${
                 themeContext.bgOverlay === 'none'
-                  ? 'border-green-400 bg-green-500/20 text-green-300 hover:border-green-300'
-                  : 'border-accent/40 bg-black/40 text-accent hover:border-accent'
+                  ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20'
+                  : 'border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/[0.08]'
               }`}
             >
-              <span>{themeContext.bgOverlay === 'none' ? '☀️' : '🎭'}</span>
-              <span className="font-mono text-[10px] tracking-wide">
-                BG TINT: {themeContext.bgOverlay === 'none' ? 'OFF' : themeContext.bgOverlay.toUpperCase()}
+              {themeContext.bgOverlay === 'none' ? (
+                <Eye className="w-3.5 h-3.5" />
+              ) : (
+                <EyeOff className="w-3.5 h-3.5" />
+              )}
+              <span className="hidden md:inline text-[11px]">
+                {themeContext.bgOverlay === 'none' ? 'PURE BG' : 'TINTED'}
               </span>
             </button>
           )}
 
-          {/* Quick Font Size Switcher */}
-          {themeContext && (
-            <button
-              onClick={themeContext.cycleTextSize}
-              title={`Adjust Text Size: Current ${themeContext.textSize.toUpperCase()}`}
-              aria-label="Adjust text size"
-              className="hidden sm:flex items-center justify-center px-2 py-1 bg-black/40 hover:bg-primary/20 border border-primary/40 hover:border-accent text-accent font-hud text-xs font-bold transition-all"
-            >
-              A{themeContext.textSize === 'large' ? '+' : themeContext.textSize === 'xlarge' ? '++' : ''}
-            </button>
-          )}
-
-          {/* Quick Theme Toggle */}
+          {/* Theme Switcher Button */}
           <button
             aria-label="Toggle theme"
-            title="Toggle theme"
+            title={`Active Theme: ${themeContext?.currentThemeConfig.name || activeTheme} (Click to cycle)`}
             onClick={cycleTheme}
-            className="p-1.5 sm:px-3 sm:py-1.5 bg-black/40 hover:bg-primary/20 border border-primary/40 hover:border-accent text-accent font-hud text-xs font-bold transition-all flex items-center gap-1.5"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] hover:border-primary/50 text-slate-200 transition-all duration-200 text-xs font-mono"
           >
-            <span>
-              {activeTheme === 'vice-light' || activeTheme === 'light' ? '☀️' : activeTheme === 'vice-neon' ? '🌆' : activeTheme === 'vice-dark' ? '🌃' : '🌊'}
-            </span>
-            <span className="hidden md:inline font-mono text-[11px] uppercase">
-              {activeTheme === 'vice-light' || activeTheme === 'light' ? 'LIGHT' : activeTheme === 'vice-neon' ? 'NEON' : activeTheme === 'vice-dark' ? 'DARK' : 'OCEAN'}
+            <Palette className="w-3.5 h-3.5 text-primary" />
+            <span className="hidden md:inline text-[11px] font-semibold text-primary">
+              {themeContext?.currentThemeConfig.badge || '🎨'}
             </span>
           </button>
 
@@ -143,41 +156,35 @@ export default function Header({ theme: propTheme, setTheme: propSetTheme }: Hea
           <a
             href={config.contact.resumeUrl}
             download
-            className="px-3 sm:px-4 py-1.5 bg-gradient-to-r from-primary to-accent hover:from-accent hover:to-highlight text-white font-hud text-xs font-bold border border-accent shadow-md shadow-primary/30 transition-all duration-200"
+            className="btn-luxury-primary text-[11px] py-1.5 px-3.5 flex items-center gap-1.5 shadow-md"
           >
-            RESUME
+            <FileDown className="w-3.5 h-3.5" />
+            <span>RESUME</span>
           </a>
 
-          {/* Profile HUD Trigger Button */}
+          {/* Profile / HUD Settings Trigger */}
           {themeContext && (
             <button
               onClick={() => themeContext.setProfileOpen(true)}
-              title="Open Profile & Settings HUD"
+              title="Open Theme & Settings HUD"
               aria-label="Open Agent Profile"
-              className="relative p-0.5 border-2 border-accent hover:border-primary transition-all group rounded-none"
+              className="relative p-0.5 rounded-xl border-2 border-primary/50 hover:border-primary hover:scale-105 transition-all duration-200 overflow-hidden"
             >
               <img
                 src={config.hero.profileImage}
                 alt="Jaydeep Profile"
-                className="w-7 h-7 sm:w-8 sm:h-8 object-cover"
+                className="w-7 h-7 object-cover rounded-lg"
               />
-              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-green-400 rounded-full border-2 border-black animate-pulse" />
             </button>
           )}
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Drawer Menu Toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle Navigation Menu"
-            className="lg:hidden p-2 text-accent hover:text-white border border-accent/40 hover:border-accent transition-colors"
+            className="lg:hidden p-1.5 rounded-xl text-slate-300 hover:text-white border border-white/10 hover:border-white/20 transition-colors"
           >
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              {mobileMenuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
@@ -186,40 +193,39 @@ export default function Header({ theme: propTheme, setTheme: propSetTheme }: Hea
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-surface/95 border-b border-primary/40 px-6 py-4 space-y-3 font-hud text-sm"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            className="lg:hidden mt-2 max-w-6xl mx-auto glass-dock rounded-2xl p-5 space-y-3 shadow-2xl border border-white/10"
           >
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block py-2 text-gray-200 hover:text-accent border-b border-primary/10 transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-            {themeContext && (
-              <div className="pt-2 flex flex-col gap-2">
-                <button
-                  onClick={themeContext.toggleBgOverlay}
-                  className="w-full py-2 bg-black/60 border border-accent/50 text-accent font-bold text-center text-xs"
+            <div className="grid grid-cols-2 gap-2">
+              {navLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10 transition-colors text-center"
                 >
-                  🎭 BG BLUE OVERLAY: {themeContext.bgOverlay === 'none' ? 'OFF (CLEAR)' : themeContext.bgOverlay.toUpperCase()}
-                </button>
+                  {link.label}
+                </a>
+              ))}
+            </div>
+
+            <div className="pt-3 border-t border-white/10 flex items-center justify-between">
+              <span className="text-xs font-mono text-slate-400">THEME SETTINGS</span>
+              {themeContext && (
                 <button
                   onClick={() => {
-                    themeContext.setProfileOpen(true);
                     setMobileMenuOpen(false);
+                    themeContext.setProfileOpen(true);
                   }}
-                  className="w-full py-2 bg-primary/20 border border-primary text-accent font-bold text-center text-xs"
+                  className="text-xs font-bold text-primary hover:underline flex items-center gap-1"
                 >
-                  ⚙️ THEME, WALLPAPERS &amp; PROFILE HUD
+                  <Palette className="w-3.5 h-3.5" />
+                  CUSTOMIZE THEME &amp; HUD
                 </button>
-              </div>
-            )}
+              )}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

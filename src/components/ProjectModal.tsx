@@ -1,4 +1,11 @@
 import { motion, AnimatePresence } from 'framer-motion';
+import {
+  ExternalLink,
+  Layers,
+  X,
+  Sparkles,
+} from 'lucide-react';
+import { GithubIcon } from './BrandIcons';
 
 export interface ProjectData {
   title: string;
@@ -28,7 +35,7 @@ export default function ProjectModal({ project, open, onClose }: ProjectModalPro
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-black/85 backdrop-blur-md"
+          className="fixed inset-0 bg-black/80 backdrop-blur-xl"
         />
 
         {/* Modal Content */}
@@ -37,32 +44,36 @@ export default function ProjectModal({ project, open, onClose }: ProjectModalPro
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-          className="relative w-full max-w-3xl bg-surface/95 border-2 border-primary shadow-2xl shadow-primary/30 overflow-hidden z-10 my-8 text-white"
-          style={{
-            clipPath:
-              'polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px))',
-          }}
+          className="relative w-full max-w-3xl glass-dock border border-white/10 shadow-2xl rounded-3xl overflow-hidden z-10 my-8 text-white backdrop-blur-3xl"
         >
           {/* Header Bar */}
-          <div className="bg-black/80 border-b border-primary/40 px-6 py-4 flex items-center justify-between">
+          <div className="border-b border-white/10 px-6 py-4 flex items-center justify-between bg-white/[0.02]">
             <div className="flex items-center gap-3">
-              <span className="w-2.5 h-6 bg-accent -skew-x-12" />
-              <h2 className="font-hud text-base sm:text-lg font-bold tracking-widest text-accent uppercase">
-                MISSION DEBRIEF // {project.title}
-              </h2>
+              <div className="w-8 h-8 rounded-xl bg-primary/20 border border-primary/40 flex items-center justify-center text-primary">
+                <Layers className="w-4 h-4" />
+              </div>
+              <div>
+                <h2 className="font-display font-extrabold text-base sm:text-lg tracking-tight text-white uppercase">
+                  CASE STUDY // {project.title}
+                </h2>
+                <p className="text-[11px] font-mono text-slate-400">
+                  SYSTEM ARCHITECTURE &amp; SPECIFICATIONS
+                </p>
+              </div>
             </div>
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-white font-hud font-bold text-sm px-2.5 py-1 border border-accent/30 hover:border-accent transition-colors"
+              className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 border border-transparent hover:border-white/10 transition-all font-mono text-xs flex items-center gap-1"
             >
-              ESC ✕
+              <span>ESC</span>
+              <X className="w-4 h-4" />
             </button>
           </div>
 
-          <div className="p-6 space-y-6 max-h-[80vh] overflow-y-auto">
+          <div className="p-6 sm:p-8 space-y-6 max-h-[80vh] overflow-y-auto">
             {/* Project Image Preview */}
             {project.images && project.images.length > 0 && (
-              <div className="border border-primary/40 bg-black overflow-hidden shadow-lg shadow-black/50">
+              <div className="rounded-2xl border border-white/10 bg-slate-950 overflow-hidden shadow-2xl">
                 <img
                   src={project.images[0]}
                   alt={project.title}
@@ -73,15 +84,16 @@ export default function ProjectModal({ project, open, onClose }: ProjectModalPro
 
             {/* Description & Details */}
             <div>
-              <h3 className="font-display text-2xl font-bold text-white mb-2">
+              <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white mb-3">
                 {project.title}
               </h3>
-              <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-4">
+              <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-5 font-normal">
                 {project.description}
               </p>
-              <div className="p-4 bg-primary/10 border-l-4 border-primary text-sm text-gray-200 leading-relaxed">
-                <span className="font-hud font-bold text-accent block mb-1 text-xs">
-                  ARCHITECTURAL EXECUTION:
+              <div className="p-5 rounded-2xl bg-white/[0.03] border-l-4 border-l-primary text-sm sm:text-base text-slate-200 leading-relaxed font-normal">
+                <span className="font-mono font-bold text-primary block mb-1.5 text-xs uppercase flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-primary" />
+                  <span>ARCHITECTURAL EXECUTION:</span>
                 </span>
                 {project.details}
               </div>
@@ -89,14 +101,14 @@ export default function ProjectModal({ project, open, onClose }: ProjectModalPro
 
             {/* Tech Stack */}
             <div>
-              <div className="font-hud text-xs font-bold text-accent uppercase tracking-wider mb-2">
+              <div className="font-mono text-xs font-bold text-primary uppercase tracking-wider mb-2.5">
                 TECHNOLOGIES UTILIZED:
               </div>
               <div className="flex flex-wrap gap-2">
                 {project.tech.map((t) => (
                   <span
                     key={t}
-                    className="px-3 py-1 bg-black/60 border border-primary/40 text-accent font-hud text-xs font-semibold"
+                    className="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-slate-200 font-mono text-xs font-medium"
                   >
                     {t}
                   </span>
@@ -105,15 +117,15 @@ export default function ProjectModal({ project, open, onClose }: ProjectModalPro
             </div>
 
             {/* Action Links */}
-            <div className="pt-4 border-t border-primary/20 flex flex-wrap gap-3">
+            <div className="pt-4 border-t border-white/10 flex flex-wrap items-center gap-3">
               {project.repo && project.repo !== '#' && (
                 <a
                   href={project.repo}
                   target="_blank"
                   rel="noreferrer"
-                  className="gta-button-primary text-xs py-2.5 px-6 flex items-center gap-2"
+                  className="btn-luxury-primary text-xs py-3 px-6 flex items-center gap-2"
                 >
-                  <span>🐙</span>
+                  <GithubIcon className="w-4 h-4" />
                   <span>VIEW GITHUB REPOSITORY</span>
                 </a>
               )}
@@ -123,16 +135,16 @@ export default function ProjectModal({ project, open, onClose }: ProjectModalPro
                   href={project.demo}
                   target="_blank"
                   rel="noreferrer"
-                  className="gta-button-secondary text-xs py-2.5 px-6 flex items-center gap-2"
+                  className="btn-luxury-secondary text-xs py-3 px-6 flex items-center gap-2"
                 >
-                  <span>🌐</span>
-                  <span>LIVE DEMO</span>
+                  <ExternalLink className="w-4 h-4 text-primary" />
+                  <span>LIVE PRODUCTION DEMO</span>
                 </a>
               )}
 
               <button
                 onClick={onClose}
-                className="px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white font-hud text-xs font-bold border border-white/20 transition-colors ml-auto"
+                className="btn-luxury-secondary text-xs py-3 px-6 ml-auto"
               >
                 CLOSE
               </button>

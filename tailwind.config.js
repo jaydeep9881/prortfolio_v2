@@ -10,9 +10,10 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', ...defaultTheme.fontFamily.sans],
-        display: ['Outfit', 'Inter', ...defaultTheme.fontFamily.sans],
-        hud: ['"Chakra Petch"', 'monospace', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'Inter', ...defaultTheme.fontFamily.sans],
+        display: ['Outfit', '"Plus Jakarta Sans"', 'Inter', ...defaultTheme.fontFamily.sans],
+        mono: ['"JetBrains Mono"', ...defaultTheme.fontFamily.mono],
+        hud: ['"Chakra Petch"', '"JetBrains Mono"', 'monospace', 'sans-serif'],
       },
       colors: {
         background: 'rgb(var(--background) / <alpha-value>)',
@@ -22,31 +23,16 @@ export default {
         primary: 'rgb(var(--primary) / <alpha-value>)',
         accent: 'rgb(var(--accent) / <alpha-value>)',
         highlight: 'rgb(var(--highlight) / <alpha-value>)',
-        ocean: {
-          50: '#f0f9ff',
-          100: '#e0f2fe',
-          200: '#bae6fd',
-          300: '#7dd3fc',
-          400: '#38bdf8',
-          500: '#0ea5e9',
-          600: '#0284c7',
-          700: '#0369a1',
-          800: '#075985',
-          900: '#0c4a6e',
-          950: '#082f49',
-        },
-        vice: {
-          coral: '#ff6b6b',
-          gold: '#ffbe3b',
-          pink: '#f43f5e',
-          purple: '#8b5cf6',
-          aqua: '#00f2fe',
-          teal: '#14b8a6',
-          deep: '#041224',
-        },
+      },
+      boxShadow: {
+        'luxury': '0 20px 50px -12px rgba(0, 0, 0, 0.65)',
+        'luxury-glow': '0 0 35px -5px rgba(var(--primary), 0.35)',
+        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
       },
       backdropBlur: {
         xs: '2px',
+        '2xl': '24px',
+        '3xl': '36px',
       },
     },
   },

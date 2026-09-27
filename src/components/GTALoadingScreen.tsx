@@ -37,23 +37,23 @@ export default function GTALoadingScreen({ onComplete }: { onComplete?: () => vo
 
   return (
     <div className="fixed inset-0 z-[100] flex flex-col justify-between overflow-hidden bg-black select-none">
-      {/* Background with real GTA VI Ocean Image */}
+      {/* Background with authentic GTA V Los Santos Image */}
       <div className="absolute inset-0">
         <img
-          src="/Grand Theft Auto 6.jpg"
-          alt="GTA VI Loading Background"
+          src="/gta_v_los_santos.jpg"
+          alt="GTA V Los Santos Loading Background"
           className="w-full h-full object-cover filter brightness-[0.75] contrast-[1.1] scale-105 animate-pulse duration-[8000ms]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-transparent to-black/90" />
-        <div className="absolute inset-0 scanline-overlay opacity-30" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/30 to-black/90" />
+        <div className="absolute inset-0 scanline-overlay opacity-20" />
       </div>
 
       {/* Top Bar: Mission Identifier */}
       <div className="relative z-10 p-6 sm:p-8 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <span className="w-2.5 h-6 bg-accent -skew-x-12" />
-          <span className="font-hud text-xs sm:text-sm font-bold tracking-widest text-accent">
-            VICE CITY // DEVELOPER DOSSIER 2026
+          <span className="w-2.5 h-6 bg-primary rounded-sm" />
+          <span className="font-hud text-xs sm:text-sm font-bold tracking-widest text-primary">
+            LOS SANTOS // DEVELOPER DOSSIER 2026
           </span>
         </div>
         {onComplete && (

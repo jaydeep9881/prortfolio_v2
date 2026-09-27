@@ -1,4 +1,20 @@
 import { motion } from 'framer-motion';
+import {
+  ShieldAlert,
+  Zap,
+  CreditCard,
+  Radar,
+  Star,
+  Crosshair,
+  MapPin,
+  CheckCircle2,
+  X,
+  RefreshCw,
+  Cpu,
+  Layers,
+  Activity,
+  Terminal,
+} from 'lucide-react';
 import config from '../data/config';
 import { useTheme } from '../context/ThemeContext';
 
@@ -17,10 +33,10 @@ export default function HeroProfileCard({ onHide }: HeroProfileCardProps) {
 
   return (
     <div className="relative group w-full max-w-sm">
-      {/* Dynamic Theme Glow Ring */}
-      <div className="absolute -inset-1.5 bg-gradient-to-r from-primary via-accent to-highlight rounded-lg blur-md opacity-75 group-hover:opacity-100 transition duration-700 animate-pulse pointer-events-none" />
+      {/* Dynamic Luxury Ambient Glow */}
+      <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-primary via-accent to-highlight opacity-40 group-hover:opacity-75 blur-xl transition-all duration-500 pointer-events-none" />
 
-      {/* Render the selected Card Variant */}
+      {/* Render the active Card Variant */}
       {cardStyle === 'dossier' && (
         <DossierCard h={h} onCycle={cycleCardStyle} onHide={handleHide} />
       )}
@@ -50,161 +66,126 @@ function DossierCard({
   onHide: () => void;
 }) {
   return (
-    <div className="relative bg-surface/95 border-2 border-primary p-5 shadow-2xl backdrop-blur-xl">
-      {/* Corner Tactical Brackets */}
-      <div className="absolute top-1 left-1 text-primary text-[10px] font-mono leading-none select-none">
-        [+]
-      </div>
-      <div className="absolute top-1 right-1 text-primary text-[10px] font-mono leading-none select-none">
-        [+]
-      </div>
-
-      {/* Card HUD Header with GTA Wanted Level Stars */}
-      <div className="flex items-center justify-between pb-3 mb-3 border-b border-primary/30 font-hud text-xs">
-        <div className="flex flex-col">
-          <span className="text-accent font-bold tracking-widest flex items-center gap-1.5">
-            <span>FIB // CASE #LS-9881</span>
-          </span>
-          {/* GTA 5 Wanted Stars */}
-          <div className="flex items-center gap-1 mt-0.5" title="Wanted Level: 5 Stars Full-Stack Master">
-            {[1, 2, 3, 4, 5].map((star) => (
-              <span
-                key={star}
-                className="text-amber-400 text-xs drop-shadow-[0_0_6px_rgba(251,191,36,0.8)] animate-pulse"
-              >
-                ★
-              </span>
-            ))}
-            <span className="text-[9px] text-amber-300 font-mono font-bold ml-1">LVL 99</span>
-          </div>
-        </div>
-
+    <div className="relative glass-card p-6 border border-white/10 shadow-2xl rounded-2xl overflow-hidden backdrop-blur-2xl">
+      {/* Top Case Bar */}
+      <div className="flex items-center justify-between pb-3 border-b border-white/10 text-xs font-mono mb-4">
         <div className="flex items-center gap-2">
-          <span className="px-2 py-0.5 bg-green-500/20 text-green-400 border border-green-400/40 font-bold text-[11px]">
-            ACTIVE // READY
+          <ShieldAlert className="w-4 h-4 text-primary" />
+          <span className="font-bold text-white tracking-wider">
+            FIB FILE // #LS-84920
           </span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <button
+            onClick={onCycle}
+            title="Switch HUD Card Style"
+            className="p-1 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white transition-colors"
+          >
+            <RefreshCw className="w-3.5 h-3.5" />
+          </button>
           <button
             onClick={onHide}
-            title="Hide this card from page"
-            aria-label="Hide profile card"
-            className="p-1 text-gray-400 hover:text-white hover:bg-red-500/20 border border-transparent hover:border-red-400/40 transition-colors text-xs"
+            title="Hide Profile Card"
+            className="p-1 rounded-lg hover:bg-white/10 text-slate-300 hover:text-rose-400 transition-colors"
           >
-            ✕
+            <X className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
 
-      {/* Profile Image Frame with GTA V HUD Accents */}
-      <div className="relative w-full h-72 sm:h-80 overflow-hidden border border-accent/50 bg-black">
-        <img
-          src={h.profileImage}
-          alt={h.name}
-          className="w-full h-full object-cover object-top filter contrast-[1.06] group-hover:scale-105 transition-transform duration-700"
-          loading="eager"
-        />
-        {/* Subtle scanline and grid */}
-        <div className="absolute inset-0 scanline-overlay opacity-25 pointer-events-none" />
-
-        {/* GPS Coordinates & Watermark */}
-        <div className="absolute top-2 left-2 px-1.5 py-0.5 bg-black/75 border border-primary/40 text-[9px] font-mono text-primary flex items-center gap-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-accent animate-ping" />
-          <span>34.0522° N, 118.2437° W // LS</span>
-        </div>
-
-        {/* Status overlay badge */}
-        <div className="absolute bottom-3 left-3 right-3 bg-black/85 backdrop-blur-sm border border-primary/50 p-2 flex items-center justify-between">
-          <div>
-            <div className="text-[10px] font-hud text-accent uppercase">EXPERTISE</div>
-            <div className="text-xs font-bold text-white">Full-Stack Architect</div>
-          </div>
-          <div className="text-right">
-            <div className="text-[10px] font-hud text-accent uppercase">RANK</div>
-            <div className="text-xs font-bold text-amber-400">LVL 99 MASTER</div>
-          </div>
+      {/* Wanted Stars Rating */}
+      <div className="flex items-center justify-between mb-4 bg-black/40 px-3 py-1.5 rounded-xl border border-white/5">
+        <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+          WANTED RATING
+        </span>
+        <div className="flex items-center gap-1 text-primary">
+          {[1, 2, 3, 4, 5].map((s) => (
+            <Star key={s} className="w-4 h-4 fill-primary text-primary" />
+          ))}
         </div>
       </div>
 
-      {/* Special Ability Meter (GTA V Style) */}
-      <div className="mt-3 p-2 bg-black/60 border border-primary/30">
-        <div className="flex justify-between text-[11px] font-hud text-gray-200 mb-1">
-          <span className="text-accent flex items-center gap-1">
-            <span>⚡</span> SPECIAL ABILITY: RAPID ARCHITECTURE
-          </span>
-          <span className="text-amber-400 font-mono font-bold">READY (100%)</span>
+      {/* Photo with Tactical Target Reticle */}
+      <div className="relative rounded-xl overflow-hidden border border-white/10 mb-4 bg-slate-950">
+        <img
+          src={h.profileImage}
+          alt={h.name}
+          className="w-full h-44 object-cover object-top filter contrast-[1.05]"
+        />
+        <div className="absolute inset-0 scanline-overlay opacity-20 pointer-events-none" />
+
+        {/* Target Reticle Elements */}
+        <div className="absolute top-2 left-2 text-primary font-mono text-[9px] bg-black/70 px-2 py-0.5 rounded border border-primary/30 flex items-center gap-1">
+          <Crosshair className="w-3 h-3 text-primary animate-spin" />
+          <span>LOCKED ON TARGET</span>
         </div>
-        <div className="w-full h-1.5 bg-gray-900 overflow-hidden border border-accent/40">
+
+        <div className="absolute bottom-2 right-2 bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[10px] font-mono px-2 py-0.5 rounded-md flex items-center gap-1">
+          <CheckCircle2 className="w-3 h-3" />
+          <span>VERIFIED ENGINEER</span>
+        </div>
+      </div>
+
+      {/* Name and Designation */}
+      <div className="mb-4">
+        <div className="text-xl font-display font-black text-white">{h.name}</div>
+        <div className="text-xs font-mono text-primary font-bold">
+          {h.role} // FULL-STACK
+        </div>
+      </div>
+
+      {/* Special Ability Recharge Gauge */}
+      <div className="mb-4 bg-white/[0.03] p-3 rounded-xl border border-white/5">
+        <div className="flex items-center justify-between text-xs font-mono mb-1.5">
+          <span className="flex items-center gap-1 text-slate-300">
+            <Zap className="w-3.5 h-3.5 text-primary" />
+            <span>SPECIAL ABILITY</span>
+          </span>
+          <span className="text-primary font-bold">MAX CHARGE</span>
+        </div>
+        <div className="w-full h-2 rounded-full bg-black/60 overflow-hidden p-0.5 border border-white/10">
           <motion.div
             initial={{ width: 0 }}
             animate={{ width: '100%' }}
             transition={{ duration: 1.2 }}
-            className="h-full bg-gradient-to-r from-amber-400 via-accent to-primary animate-pulse"
+            className="h-full rounded-full bg-gradient-to-r from-primary to-accent"
           />
         </div>
       </div>
 
-      {/* Character Stat Bars */}
-      <div className="mt-3 space-y-2 font-hud text-xs">
-        <div>
-          <div className="flex justify-between text-gray-200 mb-1">
-            <span className="text-accent font-bold">BACKEND (Spring Boot / Java / Django)</span>
-            <span className="text-primary font-mono font-bold">95%</span>
+      {/* Tactical Attribute Meters */}
+      <div className="space-y-2 mb-4">
+        {[
+          { label: 'Java & Spring Boot', val: 95 },
+          { label: 'React.js & Frontend', val: 92 },
+          { label: 'Distributed APIs', val: 94 },
+        ].map((stat) => (
+          <div key={stat.label}>
+            <div className="flex justify-between text-[11px] font-mono mb-1">
+              <span className="text-slate-300">{stat.label}</span>
+              <span className="text-primary font-bold">{stat.val}%</span>
+            </div>
+            <div className="w-full h-1.5 rounded-full bg-black/50 overflow-hidden border border-white/5">
+              <div
+                className="h-full rounded-full bg-primary"
+                style={{ width: `${stat.val}%` }}
+              />
+            </div>
           </div>
-          <div className="w-full h-2 bg-black border border-primary/30 overflow-hidden">
-            <motion.div
-              initial={{ width: 0 }}
-              animate={{ width: '95%' }}
-              transition={{ duration: 1, delay: 0.3 }}
-              className="h-full bg-gradient-to-r from-primary to-accent"
-            />
-          </div>
-        </div>
-
-        <div>
-          <div className="flex justify-between text-gray-200 mb-1">
-            <span className="text-accent font-bold">FRONTEND (React.js / Tailwind CSS)</span>
-            <span className="text-primary font-mono font-bold">90%</span>
-          </div>
-          <div className="w-full h-2 bg-black border border-primary/30 overflow-hidden">
-            <motion.div
-              initial={{ width: 0 }}
-              animate={{ width: '90%' }}
-              transition={{ duration: 1, delay: 0.5 }}
-              className="h-full bg-gradient-to-r from-primary to-accent"
-            />
-          </div>
-        </div>
-
-        <div>
-          <div className="flex justify-between text-gray-200 mb-1">
-            <span className="text-accent font-bold">DATABASE &amp; SYSTEM DESIGN</span>
-            <span className="text-primary font-mono font-bold">92%</span>
-          </div>
-          <div className="w-full h-2 bg-black border border-primary/30 overflow-hidden">
-            <motion.div
-              initial={{ width: 0 }}
-              animate={{ width: '92%' }}
-              transition={{ duration: 1, delay: 0.7 }}
-              className="h-full bg-gradient-to-r from-primary to-accent"
-            />
-          </div>
-        </div>
+        ))}
       </div>
 
-      {/* Card Quick Action Bar */}
-      <div className="mt-4 pt-3 border-t border-primary/20 flex items-center justify-between text-[11px] font-hud">
+      {/* Card Footer GPS */}
+      <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-slate-400">
+        <span className="flex items-center gap-1">
+          <MapPin className="w-3 h-3 text-primary" />
+          <span>LOS SANTOS // PUNE</span>
+        </span>
         <button
           onClick={onCycle}
-          title="Switch to next card design"
-          className="px-2.5 py-1 bg-surface hover:bg-primary/20 border border-primary/40 hover:border-accent text-accent transition-all flex items-center gap-1.5"
+          className="text-primary hover:underline font-bold"
         >
-          <span>↻ STYLE: DOSSIER</span>
-        </button>
-        <button
-          onClick={onHide}
-          title="Hide card to see full GTA V wallpaper"
-          className="text-gray-400 hover:text-white transition-colors flex items-center gap-1"
-        >
-          <span>👁️ HIDE CARD</span>
+          NEXT HUD STYLE ➔
         </button>
       </div>
     </div>
@@ -212,7 +193,7 @@ function DossierCard({
 }
 
 // -------------------------------------------------------------
-// 2. GTA V CHARACTER SWITCHER WHEEL (MICHAEL / FRANKLIN / TREVOR / JAYDEEP)
+// 2. CHARACTER SWITCHER WHEEL (MICHAEL / FRANKLIN / TREVOR / JAYDEEP)
 // -------------------------------------------------------------
 function CharacterWheelCard({
   h,
@@ -224,120 +205,114 @@ function CharacterWheelCard({
   onHide: () => void;
 }) {
   return (
-    <div className="relative bg-black/90 border-2 border-accent p-5 shadow-2xl backdrop-blur-xl">
-      {/* Switcher Header */}
-      <div className="flex items-center justify-between pb-3 mb-3 border-b border-accent/40 font-hud text-xs">
+    <div className="relative glass-card p-6 border border-white/10 shadow-2xl rounded-2xl overflow-hidden backdrop-blur-2xl">
+      {/* Top Header */}
+      <div className="flex items-center justify-between pb-3 border-b border-white/10 text-xs font-mono mb-4">
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-accent animate-ping" />
-          <span className="text-white font-bold tracking-wider">GTA V CHARACTER SELECT</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="px-2 py-0.5 bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[10px] font-bold">
-            SLOT 4 // ACTIVE
+          <Zap className="w-4 h-4 text-primary" />
+          <span className="font-bold text-white tracking-wider">
+            CHARACTER SWITCHER // SLOT 4
           </span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <button
+            onClick={onCycle}
+            title="Switch HUD Card Style"
+            className="p-1 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white transition-colors"
+          >
+            <RefreshCw className="w-3.5 h-3.5" />
+          </button>
           <button
             onClick={onHide}
-            aria-label="Hide profile card"
-            className="p-1 text-gray-400 hover:text-white hover:bg-red-500/20 transition-colors text-xs"
+            title="Hide Profile Card"
+            className="p-1 rounded-lg hover:bg-white/10 text-slate-300 hover:text-rose-400 transition-colors"
           >
-            ✕
+            <X className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
 
-      {/* Character Switcher Radial Dial Display */}
-      <div className="relative flex flex-col items-center py-2">
-        {/* Dial Rings */}
-        <div className="relative w-44 h-44 sm:w-48 sm:h-48 rounded-full p-1.5 bg-gradient-to-tr from-primary via-accent to-highlight shadow-[0_0_30px_rgba(var(--primary),0.5)]">
-          <div className="w-full h-full rounded-full overflow-hidden border-2 border-black bg-black relative">
-            <img
-              src={h.profileImage}
-              alt={h.name}
-              className="w-full h-full object-cover object-top filter contrast-[1.08]"
-            />
-            {/* Scanline */}
-            <div className="absolute inset-0 scanline-overlay opacity-30 pointer-events-none" />
+      {/* Signature 4-Slot Character Dial */}
+      <div className="grid grid-cols-4 gap-2 mb-4">
+        {[
+          { name: 'MICHAEL', role: 'STRATEGY', active: false },
+          { name: 'FRANKLIN', role: 'EXECUTION', active: false },
+          { name: 'TREVOR', role: 'CHAOS', active: false },
+          { name: 'JAYDEEP', role: 'ACTIVE', active: true },
+        ].map((slot) => (
+          <div
+            key={slot.name}
+            className={`p-2 rounded-xl text-center border transition-all duration-300 ${
+              slot.active
+                ? 'border-primary bg-primary/20 text-white shadow-lg shadow-primary/30 ring-1 ring-primary'
+                : 'border-white/5 bg-black/40 text-slate-500'
+            }`}
+          >
+            <div className="text-[10px] font-mono font-bold truncate">
+              {slot.name}
+            </div>
+            <div className="text-[8px] font-mono uppercase tracking-tight text-slate-400">
+              {slot.role}
+            </div>
           </div>
+        ))}
+      </div>
 
-          {/* 4-Way Character Selector Badges */}
-          <div className="absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 bg-black/90 border border-primary text-[9px] font-hud text-primary font-bold">
-            M
-          </div>
-          <div className="absolute top-1/2 -right-2 -translate-y-1/2 px-2 py-0.5 bg-black/90 border border-primary text-[9px] font-hud text-primary font-bold">
-            F
-          </div>
-          <div className="absolute top-1/2 -left-2 -translate-y-1/2 px-2 py-0.5 bg-black/90 border border-primary text-[9px] font-hud text-primary font-bold">
-            T
-          </div>
-          <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-0.5 bg-accent text-black font-hud text-[10px] font-black border border-white tracking-widest shadow-md">
-            JC (ARCHITECT)
-          </div>
-        </div>
-
-        {/* Character Title Callout */}
-        <div className="text-center mt-4">
-          <div className="font-display text-lg font-black text-white tracking-wide">
-            {h.name.toUpperCase()}
-          </div>
-          <div className="text-xs font-hud text-accent font-semibold">
-            LEAD FULL-STACK ARCHITECT // LEVEL 99
-          </div>
+      {/* Character Portrait with Active Glowing Ring */}
+      <div className="relative rounded-xl overflow-hidden border-2 border-primary/60 mb-4 bg-slate-950 shadow-xl">
+        <img
+          src={h.profileImage}
+          alt={h.name}
+          className="w-full h-44 object-cover object-top"
+        />
+        <div className="absolute top-2 left-2 bg-primary text-black font-mono text-[10px] font-extrabold px-2 py-0.5 rounded shadow">
+          PROTAGONIST ONLINE
         </div>
       </div>
 
-      {/* Character Attributes (GTA V In-Game Radar Stats) */}
-      <div className="mt-3 p-3 bg-surface/70 border border-accent/30 space-y-2 text-xs font-hud">
-        <div>
-          <div className="flex justify-between text-gray-300 text-[11px] mb-0.5">
-            <span className="text-accent">SPECIAL ABILITY (RAPID CODE)</span>
-            <span className="font-mono text-amber-400 font-bold">99%</span>
-          </div>
-          <div className="w-full h-1.5 bg-black border border-white/20">
-            <div className="h-full bg-amber-400 w-[99%]" />
-          </div>
+      {/* Special Ability Meter */}
+      <div className="mb-4 bg-white/[0.03] p-3 rounded-xl border border-white/5">
+        <div className="flex items-center justify-between text-xs font-mono mb-1.5">
+          <span className="text-slate-300 flex items-center gap-1">
+            <Activity className="w-3.5 h-3.5 text-primary" />
+            <span>ABILITY: SYSTEM OVERCLOCK</span>
+          </span>
+          <span className="text-primary font-bold">READY</span>
         </div>
-
-        <div>
-          <div className="flex justify-between text-gray-300 text-[11px] mb-0.5">
-            <span className="text-accent">STAMINA (JAVA &amp; SPRING BOOT)</span>
-            <span className="font-mono text-primary font-bold">95%</span>
-          </div>
-          <div className="w-full h-1.5 bg-black border border-white/20">
-            <div className="h-full bg-primary w-[95%]" />
-          </div>
-        </div>
-
-        <div>
-          <div className="flex justify-between text-gray-300 text-[11px] mb-0.5">
-            <span className="text-accent">DRIVING (REACT.JS &amp; TAILWIND)</span>
-            <span className="font-mono text-accent font-bold">90%</span>
-          </div>
-          <div className="w-full h-1.5 bg-black border border-white/20">
-            <div className="h-full bg-accent w-[90%]" />
-          </div>
-        </div>
-
-        <div>
-          <div className="flex justify-between text-gray-300 text-[11px] mb-0.5">
-            <span className="text-accent">STEALTH (SECURITY &amp; DATABASES)</span>
-            <span className="font-mono text-primary font-bold">92%</span>
-          </div>
-          <div className="w-full h-1.5 bg-black border border-white/20">
-            <div className="h-full bg-primary w-[92%]" />
-          </div>
+        <div className="w-full h-2 rounded-full bg-black/60 overflow-hidden p-0.5 border border-white/10">
+          <div className="h-full rounded-full bg-gradient-to-r from-primary via-accent to-highlight animate-pulse" />
         </div>
       </div>
 
-      {/* Controls */}
-      <div className="mt-4 pt-3 border-t border-accent/30 flex items-center justify-between text-[11px] font-hud">
+      {/* Game Attributes */}
+      <div className="space-y-2 mb-4">
+        {[
+          { label: 'Stamina (Problem Solving)', val: 96 },
+          { label: 'Driving (Velocity)', val: 92 },
+          { label: 'Shooting (Debugging)', val: 94 },
+        ].map((attr) => (
+          <div key={attr.label}>
+            <div className="flex justify-between text-[11px] font-mono mb-1">
+              <span className="text-slate-300">{attr.label}</span>
+              <span className="text-primary font-bold">{attr.val}%</span>
+            </div>
+            <div className="w-full h-1.5 rounded-full bg-black/50 overflow-hidden border border-white/5">
+              <div
+                className="h-full rounded-full bg-primary"
+                style={{ width: `${attr.val}%` }}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-slate-400">
+        <span>STATUS: OPEN FOR WORK</span>
         <button
           onClick={onCycle}
-          className="px-2.5 py-1 bg-surface hover:bg-accent/20 border border-accent/40 text-accent transition-all flex items-center gap-1.5"
+          className="text-primary hover:underline font-bold"
         >
-          <span>↻ STYLE: WHEEL</span>
-        </button>
-        <button onClick={onHide} className="text-gray-400 hover:text-white transition-colors">
-          <span>👁️ HIDE CARD</span>
+          NEXT HUD STYLE ➔
         </button>
       </div>
     </div>
@@ -345,7 +320,7 @@ function CharacterWheelCard({
 }
 
 // -------------------------------------------------------------
-// 3. SAN ANDREAS DRIVER LICENSE (OFFICIAL LOS SANTOS ID CARD)
+// 3. SAN ANDREAS EXECUTIVE ID & CREDENTIAL CARD
 // -------------------------------------------------------------
 function LicenseCard({
   h,
@@ -357,111 +332,118 @@ function LicenseCard({
   onHide: () => void;
 }) {
   return (
-    <div className="relative bg-gradient-to-b from-slate-900/95 via-gray-950/95 to-black/95 border-2 border-amber-400/80 p-4 sm:p-5 shadow-2xl backdrop-blur-xl text-gray-100 rounded-sm">
-      {/* State Header Banner */}
-      <div className="flex items-center justify-between pb-2 mb-3 border-b-2 border-amber-400/60 font-sans">
+    <div className="relative glass-card p-6 border border-white/10 shadow-2xl rounded-2xl overflow-hidden backdrop-blur-2xl">
+      {/* Top Card Title & State Banner */}
+      <div className="flex items-center justify-between pb-3 border-b border-white/10 text-xs font-mono mb-4">
         <div className="flex items-center gap-2">
-          <div className="w-6 h-6 rounded-full bg-amber-400 text-black flex items-center justify-center font-bold text-xs shadow-inner">
-            ★
-          </div>
-          <div>
-            <div className="font-serif tracking-widest text-xs font-black text-amber-300 uppercase">
-              STATE OF SAN ANDREAS
-            </div>
-            <div className="text-[9px] font-mono text-gray-400 tracking-wider uppercase">
-              DEPARTMENT OF CYBERNETICS // ID CARD
-            </div>
-          </div>
+          <CreditCard className="w-4 h-4 text-primary" />
+          <span className="font-bold text-white tracking-wider">
+            STATE OF SAN ANDREAS
+          </span>
         </div>
-        <button
-          onClick={onHide}
-          aria-label="Hide profile card"
-          className="p-1 text-gray-400 hover:text-white hover:bg-red-500/20 text-xs"
-        >
-          ✕
-        </button>
+        <div className="flex items-center gap-1.5">
+          <button
+            onClick={onCycle}
+            title="Switch HUD Card Style"
+            className="p-1 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white transition-colors"
+          >
+            <RefreshCw className="w-3.5 h-3.5" />
+          </button>
+          <button
+            onClick={onHide}
+            title="Hide Profile Card"
+            className="p-1 rounded-lg hover:bg-white/10 text-slate-300 hover:text-rose-400 transition-colors"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
 
-      {/* Main License Layout */}
-      <div className="grid grid-cols-12 gap-3 items-center">
-        {/* Photo Box */}
-        <div className="col-span-5 relative border-2 border-amber-400/50 bg-black overflow-hidden h-36">
+      {/* ID Header */}
+      <div className="bg-gradient-to-r from-primary/20 via-accent/20 to-highlight/20 p-2.5 rounded-xl border border-white/10 mb-4 flex items-center justify-between">
+        <div>
+          <div className="text-[10px] font-mono font-bold text-primary">
+            ENGINEERING LICENSE &amp; CREDENTIAL
+          </div>
+          <div className="text-xs font-mono text-white">ID: SA-9881-DEV</div>
+        </div>
+        <div className="w-6 h-6 rounded-full bg-primary/30 border border-primary flex items-center justify-center text-primary text-[10px] font-bold">
+          ★
+        </div>
+      </div>
+
+      {/* Photo and Bio Grid */}
+      <div className="grid grid-cols-12 gap-3 mb-4">
+        <div className="col-span-5 rounded-xl overflow-hidden border border-white/10 bg-slate-950">
           <img
             src={h.profileImage}
             alt={h.name}
-            className="w-full h-full object-cover object-top filter contrast-[1.05]"
+            className="w-full h-32 object-cover object-top"
           />
-          {/* Holographic Security Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-amber-400/15 to-accent/20 pointer-events-none" />
-          <div className="absolute bottom-1 right-1 px-1 py-0.5 bg-black/85 text-[8px] font-mono font-bold text-amber-300">
-            SA SECURE ID
-          </div>
         </div>
 
-        {/* License Credentials */}
-        <div className="col-span-7 space-y-1 text-[11px] font-mono">
+        <div className="col-span-7 flex flex-col justify-between text-xs font-mono">
           <div>
-            <span className="text-gray-400 text-[9px] block">DL NUMBER:</span>
-            <span className="font-bold text-amber-300">JC-9881-DEV-SA</span>
-          </div>
-
-          <div>
-            <span className="text-gray-400 text-[9px] block">FULL NAME:</span>
-            <span className="font-bold text-white uppercase">{h.name}</span>
-          </div>
-
-          <div>
-            <span className="text-gray-400 text-[9px] block">CLASS / ROLE:</span>
-            <span className="text-accent font-bold text-[10px] block">FULL-STACK ARCHITECT</span>
-          </div>
-
-          <div className="grid grid-cols-2 gap-1 text-[10px]">
-            <div>
-              <span className="text-gray-400 text-[8px] block">EXPIRES:</span>
-              <span className="text-green-400 font-bold">2099 (INDEF)</span>
+            <span className="text-[9px] text-slate-400 uppercase">HOLDER NAME</span>
+            <div className="font-display font-extrabold text-white text-base leading-tight">
+              {h.name}
             </div>
-            <div>
-              <span className="text-gray-400 text-[8px] block">CITY:</span>
-              <span className="text-white font-bold">LOS SANTOS</span>
+          </div>
+
+          <div>
+            <span className="text-[9px] text-slate-400 uppercase">CLASS</span>
+            <div className="text-primary font-bold text-xs">CLASS A — FULL-STACK</div>
+          </div>
+
+          <div>
+            <span className="text-[9px] text-slate-400 uppercase">INSTITUTION</span>
+            <div className="text-slate-300 text-[11px] truncate">
+              SPPU M.Sc. Comp Science
             </div>
           </div>
         </div>
       </div>
 
-      {/* Endorsements / Tech Stack Badges */}
-      <div className="mt-3 p-2 bg-black/70 border border-amber-400/30 font-hud text-[10px]">
-        <span className="text-amber-300 font-bold uppercase block mb-1">
-          APPROVED ENDORSEMENTS &amp; FRAMEWORKS:
+      {/* Verified Endorsements Chips */}
+      <div className="mb-4">
+        <div className="text-[10px] font-mono text-slate-400 mb-1.5 uppercase">
+          OFFICIAL ENDORSEMENTS
+        </div>
+        <div className="flex flex-wrap gap-1">
+          {['SPRING BOOT', 'REACT.JS', 'DJANGO', 'POSTGRESQL', 'DOCKER'].map((e) => (
+            <span
+              key={e}
+              className="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/10 text-[10px] font-mono text-slate-200"
+            >
+              {e}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Hologram Barcode Line */}
+      <div className="p-2.5 rounded-xl bg-black/60 border border-white/5 flex items-center justify-between mb-4">
+        <div className="flex items-center gap-1 tracking-widest text-[9px] font-mono text-slate-400">
+          <span>|||||</span>
+          <span>|||</span>
+          <span>|||||||</span>
+          <span>||||</span>
+          <span>|||</span>
+          <span>||||||</span>
+        </div>
+        <span className="text-[9px] font-mono text-emerald-400 flex items-center gap-1">
+          <CheckCircle2 className="w-3 h-3" />
+          VERIFIED DIGITAL ID
         </span>
-        <div className="flex flex-wrap gap-1 text-[9px] font-mono">
-          <span className="px-1.5 py-0.5 bg-primary/20 text-primary border border-primary/40">JAVA</span>
-          <span className="px-1.5 py-0.5 bg-accent/20 text-accent border border-accent/40">SPRING BOOT</span>
-          <span className="px-1.5 py-0.5 bg-primary/20 text-primary border border-primary/40">REACT.JS</span>
-          <span className="px-1.5 py-0.5 bg-accent/20 text-accent border border-accent/40">DJANGO</span>
-          <span className="px-1.5 py-0.5 bg-amber-400/20 text-amber-300 border border-amber-400/40">POSTGRES</span>
-        </div>
       </div>
 
-      {/* Signature & Barcode */}
-      <div className="mt-3 pt-2 border-t border-amber-400/30 flex items-center justify-between">
-        <div className="font-serif italic text-amber-200 text-sm tracking-wider">
-          Jaydeep Chaudhari
-        </div>
-        <div className="font-mono text-[9px] text-gray-500 tracking-tighter">
-          |||||| | ||||| || |||||| ||||
-        </div>
-      </div>
-
-      {/* Card Controls */}
-      <div className="mt-3 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] font-hud">
+      <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-slate-400">
+        <span>EXPIRES: NEVER (CONTINUOUS)</span>
         <button
           onClick={onCycle}
-          className="px-2.5 py-1 bg-black/80 hover:bg-amber-400/20 border border-amber-400/50 text-amber-300 transition-all flex items-center gap-1.5"
+          className="text-primary hover:underline font-bold"
         >
-          <span>↻ STYLE: LICENSE</span>
-        </button>
-        <button onClick={onHide} className="text-gray-400 hover:text-white transition-colors">
-          <span>👁️ HIDE CARD</span>
+          NEXT HUD STYLE ➔
         </button>
       </div>
     </div>
@@ -469,7 +451,7 @@ function LicenseCard({
 }
 
 // -------------------------------------------------------------
-// 4. MINIMALIST RADAR HUD (CLEAN & NON-INTRUSIVE)
+// 4. MINIMALIST RADAR HUD (APPLE VISIONOS & MODERN GLASS)
 // -------------------------------------------------------------
 function CompactHudCard({
   h,
@@ -481,67 +463,113 @@ function CompactHudCard({
   onHide: () => void;
 }) {
   return (
-    <div className="relative bg-surface/75 border border-primary/40 p-4 shadow-xl backdrop-blur-md">
-      {/* Header */}
-      <div className="flex items-center justify-between pb-2 mb-2 border-b border-primary/20 font-hud text-xs">
+    <div className="relative glass-card p-6 border border-white/10 shadow-2xl rounded-2xl overflow-hidden backdrop-blur-2xl">
+      {/* Top Header */}
+      <div className="flex items-center justify-between pb-3 border-b border-white/10 text-xs font-mono mb-4">
         <div className="flex items-center gap-2">
-          {/* Radar Blip */}
-          <div className="relative w-3.5 h-3.5 rounded-full border border-green-400 flex items-center justify-center">
-            <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-ping" />
-          </div>
-          <span className="text-accent font-bold text-[11px]">RADAR // MINI-HUD</span>
+          <Radar className="w-4 h-4 text-primary animate-spin" />
+          <span className="font-bold text-white tracking-wider">
+            RADAR HUD // SYSTEM V2
+          </span>
         </div>
-        <button
-          onClick={onHide}
-          aria-label="Hide profile card"
-          className="p-1 text-gray-400 hover:text-white text-xs"
-        >
-          ✕
-        </button>
+        <div className="flex items-center gap-1.5">
+          <button
+            onClick={onCycle}
+            title="Switch HUD Card Style"
+            className="p-1 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white transition-colors"
+          >
+            <RefreshCw className="w-3.5 h-3.5" />
+          </button>
+          <button
+            onClick={onHide}
+            title="Hide Profile Card"
+            className="p-1 rounded-lg hover:bg-white/10 text-slate-300 hover:text-rose-400 transition-colors"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
 
-      {/* Compact Profile Row */}
-      <div className="flex items-center gap-3 py-1">
-        <div className="relative w-16 h-16 rounded-full overflow-hidden border-2 border-primary flex-shrink-0">
+      {/* Main Avatar & Radar Blip */}
+      <div className="flex items-center gap-4 mb-5">
+        <div className="relative w-20 h-20 rounded-2xl overflow-hidden border-2 border-primary/50 shadow-lg flex-shrink-0">
           <img
             src={h.profileImage}
             alt={h.name}
             className="w-full h-full object-cover object-top"
           />
+          <div className="absolute inset-0 scanline-overlay opacity-30 pointer-events-none" />
+          <span className="absolute bottom-1 right-1 w-3 h-3 bg-emerald-400 rounded-full border-2 border-black" />
         </div>
-        <div className="flex-1 min-w-0">
-          <div className="font-display font-bold text-white text-base truncate">{h.name}</div>
-          <div className="text-accent font-hud text-xs font-semibold">{h.role}</div>
-          <div className="text-[10px] text-gray-300 font-mono">Rank: LVL 99 Master Architect</div>
+
+        <div>
+          <div className="font-display font-black text-xl text-white">
+            {h.name}
+          </div>
+          <div className="text-xs font-mono text-primary font-bold">
+            {h.role}
+          </div>
+          <div className="text-[11px] font-mono text-slate-400 mt-1 flex items-center gap-1">
+            <MapPin className="w-3 h-3 text-primary" />
+            <span>Pune, Maharashtra // Remote</span>
+          </div>
         </div>
       </div>
 
-      {/* Mini Stat Pills */}
-      <div className="mt-3 grid grid-cols-3 gap-1.5 text-center font-hud text-[10px]">
-        <div className="p-1.5 bg-black/50 border border-primary/30">
-          <div className="text-accent font-bold">95%</div>
-          <div className="text-gray-400 text-[9px]">BACKEND</div>
+      {/* 4 Compact Stat Pills */}
+      <div className="grid grid-cols-2 gap-2 mb-5">
+        <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5">
+          <div className="flex items-center gap-1 text-[10px] font-mono text-slate-400">
+            <Cpu className="w-3 h-3 text-primary" />
+            <span>CORE BACKEND</span>
+          </div>
+          <div className="text-xs font-bold text-white mt-1">
+            Spring Boot &amp; Java
+          </div>
         </div>
-        <div className="p-1.5 bg-black/50 border border-primary/30">
-          <div className="text-accent font-bold">90%</div>
-          <div className="text-gray-400 text-[9px]">FRONTEND</div>
+
+        <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5">
+          <div className="flex items-center gap-1 text-[10px] font-mono text-slate-400">
+            <Layers className="w-3 h-3 text-accent" />
+            <span>FRONTEND</span>
+          </div>
+          <div className="text-xs font-bold text-white mt-1">
+            React.js &amp; Tailwind
+          </div>
         </div>
-        <div className="p-1.5 bg-black/50 border border-primary/30">
-          <div className="text-accent font-bold">92%</div>
-          <div className="text-gray-400 text-[9px]">DATABASE</div>
+
+        <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5">
+          <div className="flex items-center gap-1 text-[10px] font-mono text-slate-400">
+            <Terminal className="w-3 h-3 text-highlight" />
+            <span>PYTHON &amp; APIs</span>
+          </div>
+          <div className="text-xs font-bold text-white mt-1">
+            Django &amp; RESTful
+          </div>
+        </div>
+
+        <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5">
+          <div className="flex items-center gap-1 text-[10px] font-mono text-slate-400">
+            <Activity className="w-3 h-3 text-emerald-400" />
+            <span>AVAILABILITY</span>
+          </div>
+          <div className="text-xs font-bold text-emerald-400 mt-1">
+            Immediate Hires
+          </div>
         </div>
       </div>
 
-      {/* Bottom Controls */}
-      <div className="mt-3 pt-2 border-t border-primary/20 flex items-center justify-between text-[11px] font-hud">
+      {/* Quick Action Buttons */}
+      <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-slate-400">
+        <span className="flex items-center gap-1.5">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+          <span>RADAR ONLINE</span>
+        </span>
         <button
           onClick={onCycle}
-          className="px-2 py-0.5 bg-black/40 hover:bg-primary/20 border border-primary/30 text-accent transition-all text-[10px]"
+          className="text-primary hover:underline font-bold"
         >
-          <span>↻ STYLE: COMPACT</span>
-        </button>
-        <button onClick={onHide} className="text-gray-400 hover:text-white transition-colors text-[10px]">
-          <span>👁️ HIDE CARD</span>
+          NEXT HUD STYLE ➔
         </button>
       </div>
     </div>

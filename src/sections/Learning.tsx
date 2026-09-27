@@ -1,10 +1,17 @@
 import { motion } from 'framer-motion';
+import {
+  Bot,
+  BrainCircuit,
+  LineChart,
+  Sparkles,
+  FlaskConical,
+} from 'lucide-react';
 import config from '../data/config';
 
 interface LabTrack {
   title: string;
   focus: string;
-  icon: string;
+  icon: any;
   progress: number;
   tags: string[];
 }
@@ -12,30 +19,30 @@ interface LabTrack {
 const TRACKS: LabTrack[] = [
   {
     title: 'Autonomous AI Agents',
-    focus: 'Multi-agent orchestration, tool use, MCP protocol integrations, and automated code generation workflows.',
-    icon: '🤖',
-    progress: 85,
-    tags: ['Agentic Workflows', 'MCP', 'LLMs', 'Prompt Engineering'],
+    focus: 'Multi-agent orchestration, tool calling, MCP protocol integrations, and automated code generation workflows.',
+    icon: Bot,
+    progress: 88,
+    tags: ['Agentic Workflows', 'MCP Protocol', 'LLM Function Calling', 'Prompt Design'],
   },
   {
-    title: 'Machine Learning',
+    title: 'Machine Learning Foundations',
     focus: 'Model fine-tuning, neural networks, supervised classification, and mathematical algorithmic foundations.',
-    icon: '🧠',
-    progress: 80,
+    icon: BrainCircuit,
+    progress: 82,
     tags: ['PyTorch', 'Scikit-learn', 'Algorithms', 'Deep Learning'],
   },
   {
     title: 'Data Science & Analytics',
     focus: 'Large-scale exploratory data analysis, Pandas pipelines, statistical inference, and visual dashboards.',
-    icon: '📊',
-    progress: 78,
+    icon: LineChart,
+    progress: 80,
     tags: ['Pandas', 'NumPy', 'Data Pipelines', 'Statistical Modeling'],
   },
   {
-    title: 'Advanced Web Design & 3D',
+    title: 'Advanced WebGL & 3D Interfaces',
     focus: 'Interactive 3D WebGL scenes, shader lighting, glassmorphism, responsive micro-animations, and UX accessibility.',
-    icon: '💎',
-    progress: 90,
+    icon: Sparkles,
+    progress: 92,
     tags: ['Three.js', 'Framer Motion', 'Tailwind CSS', 'A11y'],
   },
 ];
@@ -48,7 +55,8 @@ export default function Learning() {
     <section id="learning" className="pt-24 pb-16">
       {/* Section Header */}
       <div className="mb-14">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-primary/20 border-l-4 border-primary text-primary font-hud text-xs font-bold tracking-widest mb-3">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-primary font-mono text-xs font-semibold tracking-wider mb-4 shadow-sm">
+          <FlaskConical className="w-3.5 h-3.5 text-primary" />
           <span>R&amp;D INITIATIVES</span>
         </div>
         <h2 className="text-3xl sm:text-5xl font-display font-black text-white tracking-tight">
@@ -57,70 +65,72 @@ export default function Learning() {
             ADVANCED LEARNING
           </span>
         </h2>
-        <div className="w-28 h-1 bg-gradient-to-r from-primary to-accent mt-4" />
+        <div className="w-20 h-1 bg-gradient-to-r from-primary to-accent rounded-full mt-4" />
       </div>
 
-      {/* Grid of Learning Tracks */}
-      <div className="grid sm:grid-cols-2 gap-6">
-        {TRACKS.map((track, idx) => (
-          <motion.div
-            key={track.title}
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: idx * 0.1 }}
-            className="ocean-card p-6 relative group border border-primary/30 hover:border-accent transition-all"
-          >
-            {/* Header with Icon & Progress */}
-            <div className="flex items-start justify-between gap-4 mb-4">
-              <div className="flex items-center gap-3">
-                <span className="text-3xl p-2 bg-black/50 border border-primary/40">
-                  {track.icon}
-                </span>
-                <div>
-                  <h3 className="font-display text-xl font-bold text-white group-hover:text-accent transition-colors">
-                    {track.title}
-                  </h3>
-                  <span className="font-hud text-xs text-accent font-semibold">
-                    ACTIVE SPRINT // STATUS: STUDYING
+      {/* Grid of R&D Bento Cards */}
+      <div className="grid md:grid-cols-2 gap-6">
+        {TRACKS.map((track, idx) => {
+          const TrackIcon = track.icon;
+
+          return (
+            <motion.div
+              key={track.title}
+              initial={{ opacity: 0, y: 25 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: idx * 0.1 }}
+              className="glass-card p-6 sm:p-7 relative group flex flex-col justify-between"
+            >
+              <div>
+                {/* Track Header */}
+                <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center text-primary group-hover:scale-105 transition-transform">
+                      <TrackIcon className="w-5 h-5 text-primary" />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-xl font-bold text-white group-hover:text-primary transition-colors">
+                        {track.title}
+                      </h3>
+                      <span className="text-[10px] font-mono text-emerald-400 font-semibold uppercase tracking-wider">
+                        ACTIVE R&amp;D INITIATIVE
+                      </span>
+                    </div>
+                  </div>
+                  <span className="font-mono text-xs text-primary font-bold">
+                    {track.progress}%
                   </span>
+                </div>
+
+                {/* Focus Description */}
+                <p className="text-slate-300 text-sm leading-relaxed mb-5 font-normal">
+                  {track.focus}
+                </p>
+
+                {/* Progress Bar */}
+                <div className="w-full h-2 rounded-full bg-black/60 overflow-hidden border border-white/5 p-0.5 mb-5">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-primary via-accent to-highlight"
+                    style={{ width: `${track.progress}%` }}
+                  />
                 </div>
               </div>
 
-              <span className="font-mono text-xs font-bold text-primary bg-primary/20 px-2.5 py-1 border border-primary/40">
-                {track.progress}%
-              </span>
-            </div>
-
-            {/* Description */}
-            <p className="text-gray-300 text-sm leading-relaxed mb-5">
-              {track.focus}
-            </p>
-
-            {/* Progress Bar */}
-            <div className="w-full h-1.5 bg-black/60 border border-primary/30 overflow-hidden mb-5">
-              <motion.div
-                initial={{ width: 0 }}
-                whileInView={{ width: `${track.progress}%` }}
-                viewport={{ once: true }}
-                transition={{ duration: 1, delay: 0.2 }}
-                className="h-full bg-gradient-to-r from-primary to-accent"
-              />
-            </div>
-
-            {/* Tags */}
-            <div className="flex flex-wrap gap-1.5">
-              {track.tags.map((t) => (
-                <span
-                  key={t}
-                  className="px-2 py-0.5 bg-black/40 border border-primary/25 text-accent font-hud text-[11px]"
-                >
-                  #{t}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-        ))}
+              {/* Tags */}
+              <div className="pt-4 border-t border-white/10 flex flex-wrap gap-1.5">
+                {track.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-xs font-mono text-slate-200"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          );
+        })}
       </div>
     </section>
   );

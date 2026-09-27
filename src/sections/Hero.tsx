@@ -1,5 +1,17 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import {
+  ArrowRight,
+  Send,
+  SlidersHorizontal,
+  Eye,
+  Copy,
+  Check,
+  GraduationCap,
+  Code2,
+  Server,
+  Layers,
+} from 'lucide-react';
 import config from '../data/config';
 import { useTheme } from '../context/ThemeContext';
 import HeroProfileCard from '../components/HeroProfileCard';
@@ -25,114 +37,181 @@ export default function Hero() {
 
   return (
     <section id="home" className="pt-20 sm:pt-28 pb-16 relative">
-      <div className="grid lg:grid-cols-12 gap-10 items-center">
-        {/* Left Column: Mission Brief & Heading */}
+      <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        {/* Left Column: Headline & Intro */}
         <div
           className={`transition-all duration-500 ${
-            showCard ? 'lg:col-span-7' : 'lg:col-span-10 xl:col-span-9'
+            showCard ? 'lg:col-span-7' : 'lg:col-span-12'
           }`}
         >
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
           >
-            {/* GTA-style Mission Callout Tag & Quick Card Toggle */}
-            <div className="flex flex-wrap items-center gap-3 mb-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-black/60 border-l-4 border-primary text-primary font-hud text-xs sm:text-sm font-bold tracking-widest shadow-md">
-                <span className="w-2 h-2 rounded-full bg-accent animate-ping" />
-                <span>CURRENT OBJECTIVE: HIRE FULL-STACK DEVELOPER</span>
+            {/* Top Eyebrow Badge Pill */}
+            <div className="flex flex-wrap items-center gap-3 mb-5">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-xl shadow-lg">
+                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                <span className="font-mono text-xs font-semibold text-slate-200 tracking-wider">
+                  LOS SANTOS EDITION // FULL-STACK ARCHITECT
+                </span>
               </div>
 
-              {/* Show/Hide Card Button when hidden */}
               {themeContext && !showCard && (
                 <button
                   onClick={themeContext.toggleProfileCard}
-                  className="px-3 py-1 bg-primary/20 hover:bg-primary/40 border border-primary text-accent hover:text-white font-hud text-xs font-bold transition-all flex items-center gap-1.5 shadow-lg"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/15 border border-primary/40 text-primary hover:bg-primary/25 font-mono text-xs font-semibold transition-all duration-200 shadow-md"
                 >
-                  <span>🪪</span>
+                  <Eye className="w-3.5 h-3.5" />
                   <span>SHOW PROFILE CARD</span>
                 </button>
               )}
             </div>
 
-            {/* Massive Hero Name with Dynamic Theme Tokens */}
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-display font-black tracking-tight text-white mb-3 drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]">
+            {/* Massive Hero Name with Dynamic Luxury Gradient */}
+            <h1 className="text-4xl sm:text-6xl md:text-7xl font-display font-black tracking-tight text-white mb-4 drop-shadow-[0_8px_24px_rgba(0,0,0,0.8)]">
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-highlight">
                 {h.name}
               </span>
             </h1>
 
-            {/* Role Title with Theme Tokens */}
-            <div className="font-hud text-xl sm:text-2xl font-bold text-accent tracking-wider mb-5 flex items-center gap-3 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-              <span className="text-primary">⚡</span>
-              <span>{h.role}</span>
-              <span className="hidden sm:inline text-xs font-mono text-gray-300 font-normal">
-                [Java • Spring Boot • React • Django]
+            {/* Role Title & Tech Stack Pills */}
+            <div className="flex flex-wrap items-center gap-2.5 mb-6">
+              <span className="font-display text-xl sm:text-2xl font-bold text-white tracking-wide">
+                {h.role}
               </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {['Java', 'Spring Boot', 'React.js', 'Django', 'PostgreSQL'].map((t) => (
+                  <span
+                    key={t}
+                    className="px-2.5 py-0.5 rounded-lg bg-white/[0.05] border border-white/10 text-xs font-mono text-slate-300"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
             </div>
 
-            {/* Tagline */}
-            <p className="text-base sm:text-lg text-gray-100 light:text-slate-800 mb-8 leading-relaxed max-w-2xl font-normal drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)] bg-black/30 p-3 border-l-2 border-accent/40 backdrop-blur-sm">
-              {h.tagline}
-            </p>
+            {/* Tagline / Narrative */}
+            <div className="relative mb-8 max-w-2xl">
+              <div className="glass-card p-5 sm:p-6 border-l-4 border-l-primary">
+                <p className="text-base sm:text-lg text-slate-200 leading-relaxed font-normal">
+                  {h.tagline}
+                </p>
+              </div>
+            </div>
 
-            {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+            {/* Action Buttons Row */}
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-8">
               <a
-                href="#contact"
-                className="gta-button-primary text-xs sm:text-sm px-6 py-3"
+                href="#projects"
+                className="btn-luxury-primary text-xs sm:text-sm px-6 py-3.5 flex items-center gap-2"
               >
-                START MISSION (CONTACT)
+                <span>EXPLORE WORK</span>
+                <ArrowRight className="w-4 h-4" />
               </a>
 
               <a
-                href="#projects"
-                className="gta-button-secondary text-xs sm:text-sm px-6 py-3"
+                href="#contact"
+                className="btn-luxury-secondary text-xs sm:text-sm px-6 py-3.5 flex items-center gap-2"
               >
-                VIEW ARSENAL (PROJECTS)
+                <Send className="w-4 h-4 text-primary" />
+                <span>START CONVERSATION</span>
               </a>
 
               {themeContext && (
                 <button
                   onClick={() => themeContext.setProfileOpen(true)}
-                  className="px-4 py-3 bg-surface/90 hover:bg-primary/20 border border-primary/60 hover:border-accent text-accent font-hud text-xs font-bold transition-all flex items-center gap-2 shadow-lg"
+                  className="px-4 py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-primary/50 text-slate-200 font-mono text-xs font-semibold transition-all duration-200 flex items-center gap-2 shadow-lg"
                 >
-                  <span>⚙️</span>
+                  <SlidersHorizontal className="w-4 h-4 text-primary" />
                   <span>THEMES &amp; HUD</span>
                 </button>
               )}
 
-              {/* Quick Card Toggle Button */}
               {themeContext && showCard && (
                 <button
                   onClick={themeContext.toggleProfileCard}
                   title="Hide profile card to admire full GTA V wallpaper"
-                  className="px-3 py-3 bg-black/60 hover:bg-white/10 border border-white/20 text-gray-300 hover:text-white font-hud text-xs transition-all flex items-center gap-1.5"
+                  className="px-3.5 py-3.5 rounded-xl bg-black/40 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white font-mono text-xs transition-all duration-200 flex items-center gap-1.5"
                 >
-                  <span>👁️ HIDE CARD</span>
+                  <Eye className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">HIDE CARD</span>
                 </button>
               )}
             </div>
 
-            {/* Quick Agent Contact Bar */}
-            <div className="mt-8 pt-6 border-t border-primary/30 flex flex-wrap items-center gap-4 text-xs font-hud">
+            {/* Quick Contact & Verified Credentials Pill */}
+            <div className="pt-6 border-t border-white/10 flex flex-wrap items-center gap-4 text-xs font-mono">
               <button
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 text-accent hover:text-white bg-black/60 hover:bg-primary/30 px-3 py-1.5 border border-primary/40 transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 text-slate-200 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] px-3.5 py-2 rounded-xl border border-white/10 hover:border-primary/40 transition-all duration-200 shadow-sm"
               >
-                <span>📧 {config.contact.email}</span>
-                <span className="text-[10px] bg-primary text-black px-1 font-bold">
-                  {copied ? 'COPIED!' : 'COPY'}
+                <span className="text-primary">@</span>
+                <span>{config.contact.email}</span>
+                <span className="text-[10px] bg-primary/20 text-primary border border-primary/30 px-1.5 py-0.5 rounded-md font-bold flex items-center gap-1">
+                  {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                  {copied ? 'COPIED' : 'COPY'}
                 </span>
               </button>
 
-              <span className="text-gray-400 hidden sm:inline">•</span>
-              <span className="text-gray-200 flex items-center gap-1.5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
-                <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                SAVITRIBAI PHULE PUNE UNIVERSITY
-              </span>
+              <span className="text-slate-600 hidden sm:inline">•</span>
+
+              <div className="flex items-center gap-2 text-slate-300 bg-white/[0.03] px-3 py-1.5 rounded-xl border border-white/5">
+                <GraduationCap className="w-4 h-4 text-primary" />
+                <span>SAVITRIBAI PHULE PUNE UNIVERSITY (M.Sc. CS)</span>
+              </div>
             </div>
+
+            {/* When Card is Hidden: Render 3-Card Bento Metric Display */}
+            {!showCard && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className="grid sm:grid-cols-3 gap-4 mt-10"
+              >
+                <div className="glass-card p-5 border-l-4 border-l-primary">
+                  <div className="flex items-center gap-2 text-primary font-mono text-xs font-bold uppercase mb-1">
+                    <Server className="w-4 h-4" />
+                    <span>BACKEND ARCHITECTURE</span>
+                  </div>
+                  <div className="font-display text-xl font-bold text-white">
+                    Spring Boot &amp; Microservices
+                  </div>
+                  <p className="text-xs text-slate-400 mt-1">
+                    High-throughput RESTful APIs, Spring Security &amp; Hibernate ORM.
+                  </p>
+                </div>
+
+                <div className="glass-card p-5 border-l-4 border-l-accent">
+                  <div className="flex items-center gap-2 text-accent font-mono text-xs font-bold uppercase mb-1">
+                    <Code2 className="w-4 h-4" />
+                    <span>MODERN FRONTEND</span>
+                  </div>
+                  <div className="font-display text-xl font-bold text-white">
+                    React.js &amp; Interactive UI
+                  </div>
+                  <p className="text-xs text-slate-400 mt-1">
+                    Responsive component systems, Tailwind CSS, &amp; Framer Motion.
+                  </p>
+                </div>
+
+                <div className="glass-card p-5 border-l-4 border-l-highlight">
+                  <div className="flex items-center gap-2 text-highlight font-mono text-xs font-bold uppercase mb-1">
+                    <Layers className="w-4 h-4" />
+                    <span>INDUSTRY EXPERIENCE</span>
+                  </div>
+                  <div className="font-display text-xl font-bold text-white">
+                    1.5+ Years Internships
+                  </div>
+                  <p className="text-xs text-slate-400 mt-1">
+                    Bizmo Technologies &amp; A2Z Infotech production deployments.
+                  </p>
+                </div>
+              </motion.div>
+            )}
           </motion.div>
         </div>
 
@@ -140,9 +219,9 @@ export default function Hero() {
         {showCard && (
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 30 }}
+              initial={{ opacity: 0, scale: 0.92, y: 30 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9 }}
+              exit={{ opacity: 0, scale: 0.92 }}
               transition={{ duration: 0.6 }}
               className="w-full max-w-sm"
             >

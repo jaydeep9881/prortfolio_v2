@@ -46,18 +46,23 @@ export default function GTABackground({ theme: propTheme }: GTABackgroundProps) 
       return 'linear-gradient(180deg, rgba(3, 10, 20, 0.55) 0%, rgba(3, 10, 20, 0.3) 50%, rgba(3, 10, 20, 0.65) 100%)';
     }
 
-    // 'tinted': Theme-specific color layer
+    // 'tinted': Theme-specific luxury color layer
     switch (currentTheme) {
       case 'vice-neon':
-        return 'linear-gradient(180deg, rgba(14, 6, 24, 0.82) 0%, rgba(45, 20, 72, 0.6) 40%, rgba(14, 6, 24, 0.88) 100%)';
+        return 'linear-gradient(180deg, rgba(8, 6, 18, 0.82) 0%, rgba(28, 22, 46, 0.58) 40%, rgba(8, 6, 18, 0.88) 100%)';
+      case 'pacific-azure':
+        return 'linear-gradient(180deg, rgba(6, 11, 20, 0.8) 0%, rgba(12, 21, 39, 0.55) 45%, rgba(6, 11, 20, 0.86) 100%)';
+      case 'emerald-luxury':
+        return 'linear-gradient(180deg, rgba(5, 14, 11, 0.82) 0%, rgba(10, 28, 21, 0.55) 45%, rgba(5, 14, 11, 0.88) 100%)';
       case 'vice-dark':
-        return 'linear-gradient(180deg, rgba(3, 7, 18, 0.88) 0%, rgba(15, 23, 42, 0.7) 45%, rgba(3, 7, 18, 0.92) 100%)';
+        return 'linear-gradient(180deg, rgba(7, 8, 11, 0.88) 0%, rgba(17, 19, 24, 0.65) 45%, rgba(7, 8, 11, 0.92) 100%)';
       case 'vice-light':
       case 'light':
-        return 'linear-gradient(180deg, rgba(240, 249, 255, 0.75) 0%, rgba(224, 242, 254, 0.55) 50%, rgba(240, 249, 255, 0.82) 100%)';
+        return 'linear-gradient(180deg, rgba(248, 250, 252, 0.75) 0%, rgba(241, 245, 249, 0.55) 50%, rgba(248, 250, 252, 0.82) 100%)';
+      case 'los-santos':
       case 'vice-ocean':
       default:
-        return 'linear-gradient(180deg, rgba(4, 18, 36, 0.78) 0%, rgba(7, 34, 61, 0.5) 35%, rgba(6, 28, 52, 0.6) 70%, rgba(4, 18, 36, 0.85) 100%)';
+        return 'linear-gradient(180deg, rgba(10, 11, 16, 0.8) 0%, rgba(24, 27, 40, 0.55) 40%, rgba(10, 11, 16, 0.88) 100%)';
     }
   }, [bgOverlay, currentTheme]);
 

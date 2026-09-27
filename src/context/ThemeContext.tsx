@@ -1,6 +1,14 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
-export type ThemeId = 'vice-ocean' | 'vice-neon' | 'vice-dark' | 'vice-light';
+export type ThemeId =
+  | 'los-santos'
+  | 'vice-neon'
+  | 'pacific-azure'
+  | 'emerald-luxury'
+  | 'vice-dark'
+  | 'vice-light'
+  | 'vice-ocean';
+
 export type TextSize = 'normal' | 'large' | 'xlarge';
 export type BgOverlayMode = 'none' | 'subtle' | 'tinted';
 
@@ -27,28 +35,28 @@ export const CARD_STYLES: CardStyleOption[] = [
     id: 'dossier',
     name: 'Classified Heist Dossier',
     badge: 'GTA V WANTED',
-    icon: '⭐',
+    icon: 'Shield',
     description: 'Police wanted level stars, tactical brackets, case number, and glowing stat bars.',
   },
   {
     id: 'character-wheel',
     name: 'GTA V Character Wheel',
     badge: 'SPECIAL ABILITY',
-    icon: '⚡',
+    icon: 'Zap',
     description: 'Iconic Michael/Franklin/Trevor switcher HUD, ability gauge & radial attributes.',
   },
   {
     id: 'license',
     name: 'San Andreas Driver License',
     badge: 'OFFICIAL ID',
-    icon: '🪪',
+    icon: 'CreditCard',
     description: 'State of San Andreas security ID card with hologram stamp, class & barcode.',
   },
   {
     id: 'compact-hud',
     name: 'Minimalist Radar HUD',
     badge: 'CLEAN HUD',
-    icon: '🎯',
+    icon: 'Radar',
     description: 'Ultra-clean, compact translucent HUD that lets the Los Santos wallpaper shine.',
   },
 ];
@@ -138,64 +146,110 @@ export interface ThemeConfig {
 }
 
 export const THEMES: Record<ThemeId, ThemeConfig> = {
-  'vice-ocean': {
-    id: 'vice-ocean',
-    name: 'Vice Ocean',
-    badge: '🌊',
-    description: 'GTA VI Vice City tropical ocean & sky blue vibe',
+  'los-santos': {
+    id: 'los-santos',
+    name: 'Los Santos Sunset Gold',
+    badge: '👑',
+    description: 'Iconic Vinewood golden hour, amber glow & luxury obsidian glass',
     colors: {
-      background: '#041224',
-      surface: '#071f3a',
-      surfaceCard: '#0c2e54',
+      background: '#0a0b10',
+      surface: '#10121b',
+      surfaceCard: '#181b28',
       muted: '#94a3b8',
-      primary: '#0ea5e9', // Sky blue
-      accent: '#22d3ee', // Aqua cyan
-      highlight: '#38bdf8', // Bright cerulean
+      primary: '#f59e0b', // Rich Amber Gold
+      accent: '#ec4899',  // Sunset Rose
+      highlight: '#38bdf8', // Horizon Sky Blue
     },
   },
   'vice-neon': {
     id: 'vice-neon',
-    name: 'Vice Neon Sunset',
+    name: 'Vice Neon Pulse',
     badge: '🌆',
-    description: 'Iconic magenta sunset & neon purple glow',
+    description: 'High-fashion hot coral & electric violet night club aura',
     colors: {
-      background: '#0e0618',
-      surface: '#1d0b30',
-      surfaceCard: '#2d1448',
-      muted: '#a8a29e',
-      primary: '#f43f5e', // Hot pink
-      accent: '#a855f7', // Electric purple
-      highlight: '#f97316', // Sunset orange
+      background: '#080612',
+      surface: '#120e1e',
+      surfaceCard: '#1c162e',
+      muted: '#a1a1aa',
+      primary: '#f43f5e', // Hot Coral Pink
+      accent: '#8b5cf6',  // Electric Violet
+      highlight: '#06b6d4', // Laser Aqua
+    },
+  },
+  'pacific-azure': {
+    id: 'pacific-azure',
+    name: 'Pacific Cobalt & Cyan',
+    badge: '🌊',
+    description: 'Refined California deep coastal royal cobalt & aqua horizon',
+    colors: {
+      background: '#060b14',
+      surface: '#0c1527',
+      surfaceCard: '#13223f',
+      muted: '#94a3b8',
+      primary: '#3b82f6', // Royal Cobalt
+      accent: '#06b6d4',  // Pure Aqua Cyan
+      highlight: '#60a5fa', // Ice Cerulean
+    },
+  },
+  'emerald-luxury': {
+    id: 'emerald-luxury',
+    name: 'Rockford Hills Emerald',
+    badge: '💎',
+    description: 'Vinewood Beverly luxury emerald with champagne gold accents',
+    colors: {
+      background: '#050e0b',
+      surface: '#0a1c15',
+      surfaceCard: '#112b20',
+      muted: '#94a3b8',
+      primary: '#10b981', // Radiant Emerald
+      accent: '#14b8a6',  // Lagoon Teal
+      highlight: '#f59e0b', // Champagne Gold
     },
   },
   'vice-dark': {
     id: 'vice-dark',
-    name: 'Midnight Vice',
-    badge: '🌃',
-    description: 'Deep stealth dark navy & electric laser cyan',
+    name: 'Stealth Titanium Carbon',
+    badge: '⚡',
+    description: 'Ultra-clean monochrome obsidian with electric blue highlights',
     colors: {
-      background: '#030712',
-      surface: '#0f172a',
-      surfaceCard: '#1e293b',
-      muted: '#64748b',
-      primary: '#06b6d4', // Laser cyan
-      accent: '#10b981', // Emerald
-      highlight: '#38bdf8', // Ice blue
+      background: '#07080b',
+      surface: '#111318',
+      surfaceCard: '#1a1d24',
+      muted: '#94a3b8',
+      primary: '#f8fafc', // Titanium Platinum
+      accent: '#38bdf8',  // Sky Horizon
+      highlight: '#818cf8', // Electric Indigo
     },
   },
   'vice-light': {
     id: 'vice-light',
-    name: 'Daylight Coast',
+    name: 'Daylight Coast Luxe',
     badge: '☀️',
-    description: 'Bright tropical daylight & crystal turquoise water',
+    description: 'Pristine frosted glass daylight & rich sapphire ocean tones',
     colors: {
-      background: '#f0f9ff',
+      background: '#f8fafc',
       surface: '#ffffff',
-      surfaceCard: '#e0f2fe',
+      surfaceCard: '#f1f5f9',
       muted: '#475569',
-      primary: '#0284c7', // Ocean deep blue
-      accent: '#0891b2', // Teal
-      highlight: '#ea580c', // Tangerine
+      primary: '#2563eb', // Rich Sapphire
+      accent: '#0d9488',  // Teal
+      highlight: '#f97316', // Sunset Tangerine
+    },
+  },
+  // Alias for backwards compatibility
+  'vice-ocean': {
+    id: 'vice-ocean',
+    name: 'Los Santos Sunset Gold',
+    badge: '👑',
+    description: 'Iconic Vinewood golden hour, amber glow & luxury obsidian glass',
+    colors: {
+      background: '#0a0b10',
+      surface: '#10121b',
+      surfaceCard: '#181b28',
+      muted: '#94a3b8',
+      primary: '#f59e0b',
+      accent: '#ec4899',
+      highlight: '#38bdf8',
     },
   },
 };
@@ -243,10 +297,8 @@ const DEFAULT_SECTIONS: VisibleSections = {
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<ThemeId>(() => {
     const saved = localStorage.getItem('gta_theme');
-    if (saved && saved in THEMES) return saved as ThemeId;
-    const legacy = localStorage.getItem('theme');
-    if (legacy === 'light') return 'vice-light';
-    return 'vice-ocean';
+    if (saved && saved in THEMES && saved !== 'vice-ocean') return saved as ThemeId;
+    return 'los-santos';
   });
 
   const [textSize, setTextSizeState] = useState<TextSize>(() => {
@@ -306,9 +358,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [profileOpen, setProfileOpen] = useState(false);
 
   const setTheme = (t: ThemeId | 'light' | 'dark') => {
-    let resolved: ThemeId = 'vice-ocean';
+    let resolved: ThemeId = 'los-santos';
     if (t === 'light') resolved = 'vice-light';
-    else if (t === 'dark') resolved = 'vice-ocean';
+    else if (t === 'dark') resolved = 'vice-dark';
     else if (t in THEMES) resolved = t as ThemeId;
 
     setThemeState(resolved);
@@ -377,7 +429,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   };
 
   const cycleTheme = () => {
-    const order: ThemeId[] = ['vice-ocean', 'vice-neon', 'vice-dark', 'vice-light'];
+    const order: ThemeId[] = [
+      'los-santos',
+      'vice-neon',
+      'pacific-azure',
+      'emerald-luxury',
+      'vice-dark',
+      'vice-light',
+    ];
     const next = order[(order.indexOf(theme) + 1) % order.length];
     setTheme(next);
   };
@@ -388,10 +447,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
     // Reset classes
     root.classList.remove(
-      'theme-vice-ocean',
+      'theme-los-santos',
       'theme-vice-neon',
+      'theme-pacific-azure',
+      'theme-emerald-luxury',
       'theme-vice-dark',
       'theme-vice-light',
+      'theme-vice-ocean',
       'light',
       'dark',
       'overlay-none',

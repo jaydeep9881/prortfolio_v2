@@ -1,4 +1,11 @@
 import { motion } from 'framer-motion';
+import {
+  Briefcase,
+  MapPin,
+  Calendar,
+  CheckCircle2,
+  Building2,
+} from 'lucide-react';
 
 interface ExperienceItem {
   id: string;
@@ -54,7 +61,8 @@ export default function Experience() {
     <section id="experience" className="pt-24 pb-16">
       {/* Section Header */}
       <div className="mb-14">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-primary/20 border-l-4 border-primary text-primary font-hud text-xs font-bold tracking-widest mb-3">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-primary font-mono text-xs font-semibold tracking-wider mb-4 shadow-sm">
+          <Briefcase className="w-3.5 h-3.5 text-primary" />
           <span>CAREER TIMELINE</span>
         </div>
         <h2 className="text-3xl sm:text-5xl font-display font-black text-white tracking-tight">
@@ -63,11 +71,11 @@ export default function Experience() {
             EXPERIENCE
           </span>
         </h2>
-        <div className="w-28 h-1 bg-gradient-to-r from-primary to-accent mt-4" />
+        <div className="w-20 h-1 bg-gradient-to-r from-primary to-accent rounded-full mt-4" />
       </div>
 
       {/* Timeline List */}
-      <div className="relative border-l-2 border-primary/40 ml-4 sm:ml-8 space-y-12">
+      <div className="relative border-l-2 border-primary/30 ml-4 sm:ml-8 space-y-12">
         {EXPERIENCES.map((exp, idx) => (
           <motion.div
             key={exp.id}
@@ -75,56 +83,73 @@ export default function Experience() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: idx * 0.15 }}
-            className="relative pl-6 sm:pl-10"
+            className="relative pl-7 sm:pl-10"
           >
-            {/* Milestone Marker */}
-            <div className="absolute -left-[17px] top-1.5 w-8 h-8 rounded-full bg-surface border-2 border-primary flex items-center justify-center shadow-md shadow-primary/50">
-              <span className="w-2.5 h-2.5 bg-accent rounded-full animate-ping" />
+            {/* Milestone Glowing Marker */}
+            <div className="absolute -left-[17px] top-1.5 w-8 h-8 rounded-full bg-slate-950 border-2 border-primary flex items-center justify-center shadow-lg shadow-primary/40">
+              <span className="w-2.5 h-2.5 bg-primary rounded-full animate-ping" />
             </div>
 
             {/* Experience Card */}
-            <div className="ocean-card p-6 sm:p-8 relative group">
-              {/* Mission Top Header */}
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-primary/20">
-                <div className="flex items-center gap-3">
-                  <span className="font-hud font-bold text-xs bg-primary/20 text-accent px-2.5 py-1 border border-primary/50">
+            <div className="glass-card p-6 sm:p-8 relative group">
+              {/* Card Header */}
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-white/10">
+                <div className="flex items-center gap-2.5">
+                  <span className="px-3 py-1 rounded-lg bg-primary/15 border border-primary/40 font-mono text-xs font-bold text-primary">
                     {exp.missionNumber}
                   </span>
-                  <span className="text-xs font-hud font-semibold text-gray-400">
+                  <span className="text-xs font-mono text-slate-400">
                     {exp.type}
                   </span>
                 </div>
-                <div className="font-hud text-xs sm:text-sm font-bold text-accent">
-                  {exp.period} <span className="text-gray-400">({exp.duration})</span>
+                <div className="flex items-center gap-2 text-xs font-mono text-primary font-bold">
+                  <Calendar className="w-3.5 h-3.5" />
+                  <span>
+                    {exp.period} <span className="text-slate-400">({exp.duration})</span>
+                  </span>
                 </div>
               </div>
 
-              {/* Job Title & Company */}
-              <div className="mb-4">
-                <h3 className="font-display text-2xl font-bold text-white group-hover:text-accent transition-colors">
+              {/* Company & Role */}
+              <div className="mb-5">
+                <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white group-hover:text-primary transition-colors">
                   {exp.role}
                 </h3>
-                <div className="font-hud text-sm font-semibold text-primary mt-1">
-                  {exp.company} • <span className="text-gray-400">{exp.location}</span>
+                <div className="flex flex-wrap items-center gap-3 mt-1.5 text-sm font-mono text-slate-300">
+                  <span className="flex items-center gap-1.5 text-primary font-bold">
+                    <Building2 className="w-4 h-4" />
+                    <span>{exp.company}</span>
+                  </span>
+                  <span className="text-slate-600">•</span>
+                  <span className="flex items-center gap-1 text-slate-400 text-xs">
+                    <MapPin className="w-3.5 h-3.5" />
+                    <span>{exp.location}</span>
+                  </span>
                 </div>
               </div>
 
-              {/* Achievements Bullet List */}
-              <ul className="space-y-2.5 mb-6 text-sm sm:text-base text-gray-200">
-                {exp.achievements.map((item, i) => (
-                  <li key={i} className="flex items-start gap-2.5">
-                    <span className="text-accent font-bold mt-1 text-xs">▸</span>
-                    <span className="leading-relaxed">{item}</span>
+              {/* Achievements Bullet Points */}
+              <ul className="space-y-3 mb-6">
+                {exp.achievements.map((item, itemIdx) => (
+                  <li
+                    key={itemIdx}
+                    className="flex items-start gap-3 text-sm sm:text-base text-slate-300 leading-relaxed font-normal"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-primary flex-shrink-0 mt-1" />
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
 
               {/* Tech Stack Pills */}
-              <div className="flex flex-wrap gap-2 pt-2 border-t border-primary/20">
+              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center gap-2">
+                <span className="text-xs font-mono text-slate-400 mr-1 uppercase">
+                  STACK APPLIED:
+                </span>
                 {exp.tech.map((t) => (
                   <span
                     key={t}
-                    className="px-2.5 py-1 bg-surface/80 border border-primary/40 text-accent font-hud text-xs font-semibold"
+                    className="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-xs font-mono text-slate-200"
                   >
                     {t}
                   </span>
