@@ -6,16 +6,27 @@ import {
   Layers,
   ArrowUpRight,
   Sparkles,
+  Terminal,
 } from 'lucide-react';
 import { GithubIcon } from '../components/BrandIcons';
 import ProjectModal, { ProjectData } from '../components/ProjectModal';
 import config from '../data/config';
+import { useTheme } from '../context/ThemeContext';
+import { playHoverBlip, playNavClick } from '../utils/audio';
 
 export default function Projects() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<ProjectData | null>(null);
 
+  let themeContext;
+  try {
+    themeContext = useTheme();
+  } catch {
+    themeContext = null;
+  }
+
   const handleOpen = (project: any) => {
+    if (themeContext?.soundEnabled) playNavClick(0.04);
     setActive(project);
     setOpen(true);
   };
@@ -35,6 +46,78 @@ export default function Projects() {
           </span>
         </h2>
         <div className="w-20 h-1 bg-gradient-to-r from-primary to-accent rounded-full mt-4" />
+      </div>
+
+      {/* Architectural Workbench: Heist Planner & Code REPL Launch Cards */}
+      <div className="mb-12 grid sm:grid-cols-2 gap-5">
+        <div className="glass-card p-6 border-l-4 border-l-primary flex flex-col justify-between group">
+          <div>
+            <div className="flex items-center justify-between mb-2.5">
+              <span className="font-mono text-xs font-bold text-primary uppercase tracking-wider flex items-center gap-1.5">
+                <FolderGit2 className="w-3.5 h-3.5" />
+                <span>INTERACTIVE HEIST PLANNER</span>
+              </span>
+              <span className="text-[10px] font-mono text-slate-400 bg-white/[0.05] px-2 py-0.5 rounded border border-white/10">
+                [H] PLANNER
+              </span>
+            </div>
+            <h3 className="font-display text-lg sm:text-xl font-bold text-white mb-2">
+              Dynamic Project Scope &amp; Architecture Estimator
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
+              Configure system architecture tiers, security protocols, and database modules to generate real-time delivery timelines and scope briefs.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              if (themeContext?.soundEnabled) playNavClick(0.04);
+              themeContext?.setHeistPlannerOpen(true);
+            }}
+            onMouseEnter={() => {
+              if (themeContext?.soundEnabled) playHoverBlip(0.015);
+            }}
+            className="btn-luxury-primary text-xs py-2.5 px-4 flex items-center justify-center gap-2 self-start shadow-md"
+          >
+            <span>LAUNCH HEIST PLANNER</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        <div className="glass-card p-6 border-l-4 border-l-accent flex flex-col justify-between group">
+          <div>
+            <div className="flex items-center justify-between mb-2.5">
+              <span className="font-mono text-xs font-bold text-accent uppercase tracking-wider flex items-center gap-1.5">
+                <Terminal className="w-3.5 h-3.5" />
+                <span>INTERACTIVE CODE REPL</span>
+              </span>
+              <span className="text-[10px] font-mono text-slate-400 bg-white/[0.05] px-2 py-0.5 rounded border border-white/10">
+                [C] LIVE SANDBOX
+              </span>
+            </div>
+            <h3 className="font-display text-lg sm:text-xl font-bold text-white mb-2">
+              Live Architectural Code Sandbox &amp; Engine
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
+              Execute live, in-memory production logic: Spring Boot leave validations, Django BMR nutrition algorithms, and React telemetry hooks.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              if (themeContext?.soundEnabled) playNavClick(0.04);
+              themeContext?.setCodeReplOpen(true);
+            }}
+            onMouseEnter={() => {
+              if (themeContext?.soundEnabled) playHoverBlip(0.015);
+            }}
+            className="btn-luxury-secondary text-xs py-2.5 px-4 flex items-center justify-center gap-2 self-start border border-accent/40 text-accent hover:bg-accent/20"
+          >
+            <Terminal className="w-3.5 h-3.5" />
+            <span>LAUNCH CODE REPL</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
 
       {/* Projects Grid */}

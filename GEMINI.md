@@ -15,3 +15,10 @@
 - **No Awkward Truncation**: Write concise copy that fits comfortably without arbitrary `line-clamp-1` chopping text mid-sentence or mid-word (e.g. `hour,...`).
 - **User-Centric Headings**: Avoid leaking developer implementation jargon in user-facing UI titles (e.g., avoid `(TOKEN-BASED)`). Keep headings polished, clean, and elegant.
 - **Micro-Interactions**: Use vector arrows (`ArrowRight`, `ArrowUpRight`) rather than raw symbols (`➔`, `->`).
+
+## Git & Version Control Rules
+
+### Explicit Authorization Required for Git Commits & Pushes
+- **No Automatic Commits**: NEVER run `git commit` automatically under any circumstances unless the USER explicitly requests a commit.
+- **No Automatic Pushes**: NEVER run `git push` automatically under any circumstances unless the USER explicitly requests a push.
+- **Verify Without Committing**: Run lints, type-checks, tests, and builds freely to ensure quality, but leave git staging (`git add`), committing (`git commit`), and pushing (`git push`) strictly for explicit user authorization.

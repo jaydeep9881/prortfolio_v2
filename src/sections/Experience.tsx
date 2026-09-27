@@ -22,6 +22,22 @@ interface ExperienceItem {
 
 const EXPERIENCES: ExperienceItem[] = [
   {
+    id: 'tridiagona',
+    missionNumber: 'MISSION 03',
+    role: 'Full-Stack Developer Intern',
+    company: 'Tridiagona',
+    location: 'Remote / India',
+    period: 'Mar 2026 – Present',
+    duration: '6 Months',
+    type: 'Full-Stack Enterprise Development',
+    achievements: [
+      'Designing and delivering full-stack enterprise features using Java, Spring Boot, and React.js across multiple product modules, directly contributing to production-grade systems.',
+      'Building and consuming RESTful APIs with Spring Boot backends consumed by dynamic React.js frontends, ensuring seamless data flow and responsive UI performance.',
+      'Collaborating in an agile engineering environment to ship iterative releases, conducting code reviews, and maintaining high code quality standards.',
+    ],
+    tech: ['Java', 'Spring Boot', 'React.js', 'REST APIs', 'MySQL', 'Git'],
+  },
+  {
     id: 'bizmo',
     missionNumber: 'MISSION 02',
     role: 'Junior Developer Intern',
@@ -45,7 +61,7 @@ const EXPERIENCES: ExperienceItem[] = [
     company: 'A2Z Infotech',
     location: 'Ahmednagar, Maharashtra',
     period: '2022 – 2023',
-    duration: '1 Year',
+    duration: '6 Months',
     type: 'Full-Stack Core Foundations',
     achievements: [
       'Delivered live customer-facing modules using HTML5, CSS3, JavaScript, Java, and MySQL, solidifying foundational full-stack software development experience.',

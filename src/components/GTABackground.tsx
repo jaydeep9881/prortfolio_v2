@@ -32,21 +32,29 @@ export default function GTABackground({ theme: propTheme }: GTABackgroundProps) 
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, [bgEffects]);
 
-  // Compute overlay based on user's overlay preference:
-  // 'none' = completely clear image without blue tint layer!
-  // 'subtle' = minimal neutral dark scrim
-  // 'tinted' = full thematic color tint
+  const effectiveMode = themeContext?.effectiveMode || 'dark';
+
+  // Compute overlay based on user's overlay preference & display mode:
   const overlayStyle = useMemo(() => {
     if (bgOverlay === 'none') {
-      // Completely clear! No blue layer at all!
+      if (effectiveMode === 'light') {
+        return 'linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.35) 50%, rgba(255, 255, 255, 0.65) 100%)';
+      }
       return 'linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.05) 50%, rgba(0, 0, 0, 0.35) 100%)';
     }
 
     if (bgOverlay === 'subtle') {
+      if (effectiveMode === 'light') {
+        return 'linear-gradient(180deg, rgba(241, 245, 249, 0.72) 0%, rgba(248, 250, 252, 0.5) 50%, rgba(241, 245, 249, 0.8) 100%)';
+      }
       return 'linear-gradient(180deg, rgba(3, 10, 20, 0.55) 0%, rgba(3, 10, 20, 0.3) 50%, rgba(3, 10, 20, 0.65) 100%)';
     }
 
     // 'tinted': Theme-specific luxury color layer
+    if (effectiveMode === 'light') {
+      return 'linear-gradient(180deg, rgba(248, 250, 252, 0.82) 0%, rgba(241, 245, 249, 0.62) 50%, rgba(248, 250, 252, 0.88) 100%)';
+    }
+
     switch (currentTheme) {
       case 'vice-neon':
         return 'linear-gradient(180deg, rgba(8, 6, 18, 0.82) 0%, rgba(28, 22, 46, 0.58) 40%, rgba(8, 6, 18, 0.88) 100%)';
@@ -54,17 +62,20 @@ export default function GTABackground({ theme: propTheme }: GTABackgroundProps) 
         return 'linear-gradient(180deg, rgba(6, 11, 20, 0.8) 0%, rgba(12, 21, 39, 0.55) 45%, rgba(6, 11, 20, 0.86) 100%)';
       case 'emerald-luxury':
         return 'linear-gradient(180deg, rgba(5, 14, 11, 0.82) 0%, rgba(10, 28, 21, 0.55) 45%, rgba(5, 14, 11, 0.88) 100%)';
+      case 'amethyst-royal':
+        return 'linear-gradient(180deg, rgba(12, 7, 22, 0.85) 0%, rgba(34, 20, 60, 0.58) 40%, rgba(12, 7, 22, 0.9) 100%)';
+      case 'crimson-heist':
+        return 'linear-gradient(180deg, rgba(18, 6, 6, 0.85) 0%, rgba(45, 20, 20, 0.58) 40%, rgba(18, 6, 6, 0.9) 100%)';
       case 'vice-dark':
         return 'linear-gradient(180deg, rgba(7, 8, 11, 0.88) 0%, rgba(17, 19, 24, 0.65) 45%, rgba(7, 8, 11, 0.92) 100%)';
       case 'vice-light':
-      case 'light':
-        return 'linear-gradient(180deg, rgba(248, 250, 252, 0.75) 0%, rgba(241, 245, 249, 0.55) 50%, rgba(248, 250, 252, 0.82) 100%)';
+        return 'linear-gradient(180deg, rgba(8, 14, 20, 0.85) 0%, rgba(14, 28, 42, 0.58) 40%, rgba(8, 14, 20, 0.9) 100%)';
       case 'los-santos':
       case 'vice-ocean':
       default:
         return 'linear-gradient(180deg, rgba(10, 11, 16, 0.8) 0%, rgba(24, 27, 40, 0.55) 40%, rgba(10, 11, 16, 0.88) 100%)';
     }
-  }, [bgOverlay, currentTheme]);
+  }, [bgOverlay, currentTheme, effectiveMode]);
 
   return (
     <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none select-none">

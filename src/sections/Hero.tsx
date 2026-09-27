@@ -11,10 +11,13 @@ import {
   Code2,
   Server,
   Layers,
+  Terminal,
+  Zap,
 } from 'lucide-react';
 import config from '../data/config';
 import { useTheme } from '../context/ThemeContext';
 import HeroProfileCard from '../components/HeroProfileCard';
+import { playHoverBlip, playNavClick, playActionSuccess } from '../utils/audio';
 
 export default function Hero() {
   const h = config.hero;
@@ -31,6 +34,7 @@ export default function Hero() {
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(config.contact.email);
+    if (themeContext?.soundEnabled) playActionSuccess(0.05);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
   };
@@ -57,6 +61,23 @@ export default function Hero() {
                   LOS SANTOS EDITION // FULL-STACK ARCHITECT
                 </span>
               </div>
+
+              {themeContext && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (themeContext.soundEnabled) playNavClick(0.04);
+                    themeContext.setRecruiterOpen(true);
+                  }}
+                  onMouseEnter={() => {
+                    if (themeContext.soundEnabled) playHoverBlip(0.015);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:bg-amber-500/25 font-mono text-xs font-bold transition-all duration-200 shadow-md group"
+                >
+                  <Zap className="w-3.5 h-3.5 text-amber-400 group-hover:scale-110 transition-transform" />
+                  <span>60S RECRUITER SPEED-RUN [R]</span>
+                </button>
+              )}
 
               {themeContext && !showCard && (
                 <button
@@ -106,6 +127,9 @@ export default function Hero() {
             <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-8">
               <a
                 href="#projects"
+                onClick={() => {
+                  if (themeContext?.soundEnabled) playNavClick(0.04);
+                }}
                 className="btn-luxury-primary text-xs sm:text-sm px-6 py-3.5 flex items-center gap-2"
               >
                 <span>EXPLORE WORK</span>
@@ -114,15 +138,26 @@ export default function Hero() {
 
               <a
                 href="#contact"
+                onClick={() => {
+                  if (themeContext?.soundEnabled) playNavClick(0.04);
+                }}
                 className="btn-luxury-secondary text-xs sm:text-sm px-6 py-3.5 flex items-center gap-2"
               >
                 <Send className="w-4 h-4 text-primary" />
                 <span>START CONVERSATION</span>
               </a>
 
+
+
               {themeContext && (
                 <button
-                  onClick={() => themeContext.setProfileOpen(true)}
+                  onClick={() => {
+                    if (themeContext.soundEnabled) playNavClick(0.04);
+                    themeContext.setProfileOpen(true);
+                  }}
+                  onMouseEnter={() => {
+                    if (themeContext.soundEnabled) playHoverBlip(0.015);
+                  }}
                   className="px-4 py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-primary/50 text-slate-200 font-mono text-xs font-semibold transition-all duration-200 flex items-center gap-2 shadow-lg"
                 >
                   <SlidersHorizontal className="w-4 h-4 text-primary" />

@@ -11,6 +11,13 @@ import Experience from './sections/Experience';
 import GTABackground from './components/GTABackground';
 import GTALoadingScreen from './components/GTALoadingScreen';
 import ProfileModal from './components/ProfileModal';
+import AITerminalModal from './components/AITerminalModal';
+import RecruiterSpeedRunModal from './components/RecruiterSpeedRunModal';
+import GPSRadarMinimap from './components/GPSRadarMinimap';
+import HeistPlannerModal from './components/HeistPlannerModal';
+import CodeREPLModal from './components/CodeREPLModal';
+import SkillConstellationModal from './components/SkillConstellationModal';
+import CheatCodeEngine from './components/CheatCodeEngine';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 
 function PortfolioApp() {
@@ -51,6 +58,27 @@ function PortfolioApp() {
 
       {/* Interactive Agent Profile & Theme Customizer Modal */}
       <ProfileModal />
+
+      {/* Lester / Jarvis Tactical AI Terminal HUD */}
+      <AITerminalModal />
+
+      {/* 60-Second Recruiter Speed-Run Dashboard */}
+      <RecruiterSpeedRunModal />
+
+      {/* Circular GPS Radar Minimap HUD */}
+      <GPSRadarMinimap />
+
+      {/* Interactive Heist Planner & Scope Estimator */}
+      <HeistPlannerModal />
+
+      {/* Interactive Code REPL & Live Sandbox */}
+      <CodeREPLModal />
+
+      {/* 3D Constellation Skill Graph — Phase 4 */}
+      <SkillConstellationModal />
+
+      {/* Cheat Code Engine — GTA V / Konami Easter Eggs */}
+      <CheatCodeEngine />
     </div>
   );
 }

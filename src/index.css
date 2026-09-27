@@ -50,6 +50,60 @@
 
   .light body {
     @apply text-slate-900;
+    color: #0f172a;
+  }
+
+  .light h1, .light h2, .light h3, .light h4, .light h5, .light h6 {
+    color: #0f172a;
+  }
+
+  .light .text-white {
+    color: #0f172a;
+  }
+
+  .light .btn-luxury-primary,
+  .light .btn-luxury-primary *,
+  .light .gta-button-primary,
+  .light .gta-button-primary *,
+  .light .btn-luxury-primary span,
+  .light .gta-button-primary span {
+    color: #ffffff !important;
+  }
+
+  .light .text-slate-200,
+  .light .text-slate-300 {
+    color: #334155 !important;
+  }
+
+  .light .text-slate-400 {
+    color: #64748b !important;
+  }
+
+  .light .border-white\/10 {
+    border-color: rgba(0, 0, 0, 0.08) !important;
+  }
+
+  .light .border-white\/15,
+  .light .border-white\/20,
+  .light .border-white\/30 {
+    border-color: rgba(0, 0, 0, 0.14) !important;
+  }
+
+  .light .bg-white\/\[0\.02\],
+  .light .bg-white\/\[0\.03\],
+  .light .bg-white\/\[0\.04\],
+  .light .bg-white\/\[0\.05\] {
+    background-color: rgba(0, 0, 0, 0.03) !important;
+  }
+
+  .light .bg-white\/10 {
+    background-color: rgba(0, 0, 0, 0.06) !important;
+  }
+
+  .light .bg-black\/40,
+  .light .bg-black\/60,
+  .light .bg-black\/80 {
+    background-color: rgba(255, 255, 255, 0.9) !important;
   }
 
   /* Ultra-sleek modern scrollbar */
@@ -60,6 +114,10 @@
 
   ::-webkit-scrollbar-track {
     background: rgba(var(--background), 0.95);
+  }
+
+  .light ::-webkit-scrollbar-track {
+    background: #f1f5f9;
   }
 
   ::-webkit-scrollbar-thumb {
@@ -77,6 +135,28 @@
   }
 }
 
+/* ==========================================================================
+   FONT FAMILY & TYPOGRAPHY STYLES
+   ========================================================================== */
+html.font-modern body {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+}
+html.font-cyber body,
+html.font-cyber .font-mono,
+html.font-cyber .font-display,
+html.font-cyber .font-hud {
+  font-family: 'JetBrains Mono', monospace !important;
+}
+html.font-editorial body {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+}
+html.font-editorial .font-display {
+  font-family: 'Outfit', sans-serif !important;
+}
+html.font-clean body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
 /* Typography scaling utilities */
 .text-size-normal {
   --font-scale: 1;
@@ -88,6 +168,213 @@
 
 .text-size-xlarge {
   --font-scale: 1.2;
+}
+
+/* ==========================================================================
+   LIQUID GLASSMORPHISM & SPECULAR REFRACTION SYSTEM
+   Apple iOS VisionOS, Android Material You, Crystal Clear & Velvet Matte
+   ========================================================================== */
+
+/* 1. Apple iOS Liquid Glass (VisionOS Specular Refraction) */
+html.glass-liquid .glass-card,
+html.glass-liquid .ocean-card,
+html.glass-liquid .glass-dock,
+html.glass-liquid-ios .glass-card,
+html.glass-liquid-ios .ocean-card,
+html.glass-liquid-ios .glass-dock {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--surface), 0.72) 0%,
+    rgba(var(--surface-card), 0.52) 100%
+  );
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 
+    0 16px 40px -12px rgba(0, 0, 0, 0.58),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 1px 0 rgba(0, 0, 0, 0.28);
+  position: relative;
+}
+
+html.glass-liquid .glass-card::before,
+html.glass-liquid .ocean-card::before,
+html.glass-liquid-ios .glass-card::before,
+html.glass-liquid-ios .ocean-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 25%,
+    rgba(var(--primary), 0.8) 50%,
+    rgba(var(--accent), 0.7) 75%,
+    transparent 100%
+  );
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.light.glass-liquid .glass-card,
+.light.glass-liquid .ocean-card,
+.light.glass-liquid .glass-dock,
+.light.glass-liquid-ios .glass-card,
+.light.glass-liquid-ios .ocean-card,
+.light.glass-liquid-ios .glass-dock {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(248, 250, 252, 0.85) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 16px 36px -10px rgba(0, 0, 0, 0.08),
+    inset 0 1px 2px 0 rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.light.glass-liquid .glass-card::before,
+.light.glass-liquid .ocean-card::before,
+.light.glass-liquid-ios .glass-card::before,
+.light.glass-liquid-ios .ocean-card::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.95) 25%,
+    rgba(var(--primary), 0.5) 50%,
+    rgba(255, 255, 255, 0.95) 75%,
+    transparent 100%
+  );
+}
+
+/* 2. Android Material You Dynamic Glass (Theme Adaptive Tinting) */
+html.glass-liquid-android .glass-card,
+html.glass-liquid-android .ocean-card,
+html.glass-liquid-android .glass-dock {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--surface), 0.78) 0%,
+    rgba(var(--primary), 0.12) 50%,
+    rgba(var(--surface-card), 0.65) 100%
+  );
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  border: 1px solid rgba(var(--primary), 0.35);
+  box-shadow: 
+    0 16px 40px -10px rgba(0, 0, 0, 0.65),
+    0 0 25px -5px rgba(var(--primary), 0.25),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
+  position: relative;
+}
+
+html.glass-liquid-android .glass-card::before,
+html.glass-liquid-android .ocean-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    rgba(var(--primary), 0.2) 0%,
+    rgba(var(--primary), 0.9) 50%,
+    rgba(var(--accent), 0.8) 100%
+  );
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.light.glass-liquid-android .glass-card,
+.light.glass-liquid-android .ocean-card,
+.light.glass-liquid-android .glass-dock {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(var(--primary), 0.08) 50%,
+    rgba(248, 250, 252, 0.9) 100%
+  );
+  border: 1px solid rgba(var(--primary), 0.3);
+  box-shadow:
+    0 14px 32px -8px rgba(0, 0, 0, 0.08),
+    0 0 20px -5px rgba(var(--primary), 0.15);
+}
+
+/* 3. Crystal Ultra-Clear Glass (Maximum Wallpaper Visibility) */
+html.glass-liquid-crystal .glass-card,
+html.glass-liquid-crystal .ocean-card,
+html.glass-liquid-crystal .glass-dock {
+  background: rgba(var(--surface), 0.36);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 
+    0 12px 35px -10px rgba(0, 0, 0, 0.5),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.4);
+  position: relative;
+}
+
+.light.glass-liquid-crystal .glass-card,
+.light.glass-liquid-crystal .ocean-card,
+.light.glass-liquid-crystal .glass-dock {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.06);
+}
+
+/* 4. Frosted Velvet Matte */
+html.glass-frosted .glass-card,
+html.glass-frosted .ocean-card,
+html.glass-frosted .glass-dock {
+  background-color: rgba(var(--surface), 0.82);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 35px -10px rgba(0, 0, 0, 0.55);
+}
+
+.light.glass-frosted .glass-card,
+.light.glass-frosted .ocean-card,
+.light.glass-frosted .glass-dock {
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.08);
+}
+
+/* 5. Minimal Flat Glass */
+html.glass-minimal .glass-card,
+html.glass-minimal .ocean-card,
+html.glass-minimal .glass-dock {
+  background-color: rgba(var(--surface), 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: none;
+}
+
+.light.glass-minimal .glass-card,
+.light.glass-minimal .ocean-card,
+.light.glass-minimal .glass-dock {
+  background-color: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Glass Density Modifiers */
+html.glass-density-clear .glass-card,
+html.glass-density-clear .ocean-card {
+  opacity: 0.88;
+}
+
+html.glass-density-deep .glass-card,
+html.glass-density-deep .ocean-card {
+  backdrop-filter: blur(34px) saturate(200%);
+  -webkit-backdrop-filter: blur(34px) saturate(200%);
 }
 
 @layer utilities {
@@ -160,6 +447,19 @@
 
   .animate-radar-sweep {
     animation: radar-sweep 4s linear infinite;
+  }
+
+  @keyframes cursor-blink {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .animate-cursor-blink {
+    animation: cursor-blink 1s step-end infinite;
   }
 }
 

@@ -6,7 +6,9 @@ import {
   Database,
   Cpu,
   Sparkles,
+  Network,
 } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
 
 interface SkillItem {
   name: string;
@@ -63,6 +65,7 @@ const SKILL_CATEGORIES: Record<
 export default function Skills() {
   const [activeTab, setActiveTab] = useState<string>('All');
   const categories = ['All', 'Backend', 'Frontend', 'Database & Tools'];
+  const { toggleSkillGraph } = useTheme();
 
   const getFilteredCategories = () => {
     if (activeTab === 'All') return Object.keys(SKILL_CATEGORIES);
@@ -87,21 +90,34 @@ export default function Skills() {
           <div className="w-20 h-1 bg-gradient-to-r from-primary to-accent rounded-full mt-4" />
         </div>
 
-        {/* Category Filters */}
-        <div className="flex flex-wrap gap-2 font-mono text-xs font-semibold p-1.5 rounded-2xl bg-white/[0.03] border border-white/10">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveTab(cat)}
-              className={`px-4 py-2 rounded-xl transition-all duration-200 ${
-                activeTab === cat
-                  ? 'bg-primary text-black font-bold shadow-lg shadow-primary/30'
-                  : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        {/* 3D Constellation Graph Launch + Category Filters */}
+        <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+          <button
+            type="button"
+            onClick={toggleSkillGraph}
+            className="group flex items-center gap-2.5 px-4 py-2.5 rounded-2xl border border-primary/40 bg-primary/10 hover:bg-primary/20 text-white text-xs font-mono font-bold transition-all hover:shadow-lg hover:shadow-primary/20 shrink-0"
+            aria-label="Open 3D Constellation Skill Graph"
+          >
+            <Network className="w-4 h-4 text-primary group-hover:rotate-12 transition-transform" />
+            <span>3D CONSTELLATION</span>
+            <span className="px-1.5 py-0.5 rounded bg-primary/20 border border-primary/30 text-primary hidden lg:inline">G</span>
+          </button>
+
+          <div className="flex flex-wrap gap-2 font-mono text-xs font-semibold p-1.5 rounded-2xl bg-white/[0.03] border border-white/10">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setActiveTab(cat)}
+                className={`px-4 py-2 rounded-xl transition-all duration-200 ${
+                  activeTab === cat
+                    ? 'bg-primary text-black font-bold shadow-lg shadow-primary/30'
+                    : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

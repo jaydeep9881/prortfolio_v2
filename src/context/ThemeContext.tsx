@@ -1,10 +1,24 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
+export type ColorMode = 'dark' | 'light' | 'system';
+export type EffectiveMode = 'dark' | 'light';
+export type FontStyleId = 'modern' | 'cyber' | 'editorial' | 'clean';
+export type GlassStyleId =
+  | 'liquid-ios'
+  | 'liquid-android'
+  | 'liquid-crystal'
+  | 'frosted'
+  | 'minimal'
+  | 'liquid';
+export type GlassDensity = 'clear' | 'balanced' | 'deep';
+
 export type ThemeId =
   | 'los-santos'
   | 'vice-neon'
   | 'pacific-azure'
   | 'emerald-luxury'
+  | 'amethyst-royal'
+  | 'crimson-heist'
   | 'vice-dark'
   | 'vice-light'
   | 'vice-ocean';
@@ -129,20 +143,23 @@ export const WALLPAPERS: BgWallpaper[] = [
   },
 ];
 
+export interface ThemeColors {
+  background: string;
+  surface: string;
+  surfaceCard: string;
+  muted: string;
+  primary: string;
+  accent: string;
+  highlight: string;
+}
+
 export interface ThemeConfig {
   id: ThemeId;
   name: string;
   badge: string;
   description: string;
-  colors: {
-    background: string;
-    surface: string;
-    surfaceCard: string;
-    muted: string;
-    primary: string;
-    accent: string;
-    highlight: string;
-  };
+  colors: ThemeColors;
+  lightColors: ThemeColors;
 }
 
 export const THEMES: Record<ThemeId, ThemeConfig> = {
@@ -160,6 +177,15 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
       accent: '#ec4899',  // Sunset Rose
       highlight: '#38bdf8', // Horizon Sky Blue
     },
+    lightColors: {
+      background: '#f8fafc',
+      surface: '#ffffff',
+      surfaceCard: '#f1f5f9',
+      muted: '#64748b',
+      primary: '#d97706', // High-contrast Deep Amber
+      accent: '#db2777',  // Rich Rose
+      highlight: '#0284c7', // Sky Azure
+    },
   },
   'vice-neon': {
     id: 'vice-neon',
@@ -174,6 +200,15 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
       primary: '#f43f5e', // Hot Coral Pink
       accent: '#8b5cf6',  // Electric Violet
       highlight: '#06b6d4', // Laser Aqua
+    },
+    lightColors: {
+      background: '#faf5ff',
+      surface: '#ffffff',
+      surfaceCard: '#f3e8ff',
+      muted: '#64748b',
+      primary: '#e11d48', // High-contrast Coral
+      accent: '#7c3aed',  // Royal Violet
+      highlight: '#0891b2', // Deep Laser Aqua
     },
   },
   'pacific-azure': {
@@ -190,6 +225,15 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
       accent: '#06b6d4',  // Pure Aqua Cyan
       highlight: '#60a5fa', // Ice Cerulean
     },
+    lightColors: {
+      background: '#f0f9ff',
+      surface: '#ffffff',
+      surfaceCard: '#e0f2fe',
+      muted: '#64748b',
+      primary: '#2563eb', // Royal Cobalt Blue
+      accent: '#0d9488',  // Pacific Teal
+      highlight: '#0284c7', // Sky
+    },
   },
   'emerald-luxury': {
     id: 'emerald-luxury',
@@ -204,6 +248,63 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
       primary: '#10b981', // Radiant Emerald
       accent: '#14b8a6',  // Lagoon Teal
       highlight: '#f59e0b', // Champagne Gold
+    },
+    lightColors: {
+      background: '#f0fdf4',
+      surface: '#ffffff',
+      surfaceCard: '#dcfce7',
+      muted: '#64748b',
+      primary: '#059669', // Deep Emerald
+      accent: '#0f766e',  // Forest Lagoon
+      highlight: '#d97706', // Champagne Gold
+    },
+  },
+  'amethyst-royal': {
+    id: 'amethyst-royal',
+    name: 'Vinewood Royal Amethyst',
+    badge: 'AMETHYST',
+    description: 'Deep imperial violet & radiant magenta',
+    colors: {
+      background: '#0c0716',
+      surface: '#170e28',
+      surfaceCard: '#22143c',
+      muted: '#a1a1aa',
+      primary: '#a855f7', // Imperial Violet
+      accent: '#d946ef',  // Vivid Magenta
+      highlight: '#38bdf8', // Ice Blue
+    },
+    lightColors: {
+      background: '#faf5ff',
+      surface: '#ffffff',
+      surfaceCard: '#f5f3ff',
+      muted: '#64748b',
+      primary: '#9333ea', // Deep Amethyst
+      accent: '#c026d3',  // Fuchsia
+      highlight: '#2563eb', // Indigo
+    },
+  },
+  'crimson-heist': {
+    id: 'crimson-heist',
+    name: 'Los Santos Crimson Heist',
+    badge: 'CRIMSON',
+    description: 'High-stakes scarlet red & blazing amber',
+    colors: {
+      background: '#120606',
+      surface: '#1f0d0d',
+      surfaceCard: '#2d1414',
+      muted: '#a1a1aa',
+      primary: '#ef4444', // Scarlet Crimson
+      accent: '#f97316',  // Fire Orange
+      highlight: '#fbbf24', // Amber
+    },
+    lightColors: {
+      background: '#fef2f2',
+      surface: '#ffffff',
+      surfaceCard: '#fee2e2',
+      muted: '#64748b',
+      primary: '#dc2626', // Deep Crimson
+      accent: '#ea580c',  // Burnt Orange
+      highlight: '#d97706', // Gold
     },
   },
   'vice-dark': {
@@ -220,13 +321,31 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
       accent: '#38bdf8',  // Sky Horizon
       highlight: '#818cf8', // Electric Indigo
     },
+    lightColors: {
+      background: '#f8fafc',
+      surface: '#ffffff',
+      surfaceCard: '#f1f5f9',
+      muted: '#475569',
+      primary: '#0f172a', // Obsidian Platinum
+      accent: '#0284c7',  // Sky Horizon
+      highlight: '#475569', // Cool Slate
+    },
   },
   'vice-light': {
     id: 'vice-light',
-    name: 'Daylight Coast Luxe',
-    badge: 'DAYLIGHT',
-    description: 'Frosted crystal with rich sapphire ocean',
+    name: 'Coastal Sapphire Luxe',
+    badge: 'SAPPHIRE',
+    description: 'Mediterranean sapphire ocean & coastal cyan',
     colors: {
+      background: '#080e14',
+      surface: '#101c27',
+      surfaceCard: '#182939',
+      muted: '#94a3b8',
+      primary: '#38bdf8', // Mediterranean Sapphire
+      accent: '#2dd4bf',  // Seafoam
+      highlight: '#fb923c', // Sunset Tangerine
+    },
+    lightColors: {
       background: '#f8fafc',
       surface: '#ffffff',
       surfaceCard: '#f1f5f9',
@@ -251,26 +370,87 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
       accent: '#ec4899',
       highlight: '#38bdf8',
     },
+    lightColors: {
+      background: '#f8fafc',
+      surface: '#ffffff',
+      surfaceCard: '#f1f5f9',
+      muted: '#64748b',
+      primary: '#d97706',
+      accent: '#db2777',
+      highlight: '#0284c7',
+    },
   },
 };
 
 interface ThemeContextType {
+  // Theme Color Palette
   theme: ThemeId;
   setTheme: (_t: ThemeId | 'light' | 'dark') => void;
+  cycleTheme: () => void;
+  currentThemeConfig: ThemeConfig;
+
+  // Display Mode (Light / Dark / System)
+  mode: ColorMode;
+  setMode: (_m: ColorMode) => void;
+  cycleMode: () => void;
+  effectiveMode: EffectiveMode;
+
+  // Typography Family & Sizing
+  fontStyle: FontStyleId;
+  setFontStyle: (_f: FontStyleId) => void;
   textSize: TextSize;
   setTextSize: (_s: TextSize) => void;
   cycleTextSize: () => void;
+
+  // Glassmorphism & FX
+  glassStyle: GlassStyleId;
+  setGlassStyle: (_g: GlassStyleId) => void;
+  glassDensity: GlassDensity;
+  setGlassDensity: (_d: GlassDensity) => void;
   bgEffects: boolean;
   setBgEffects: (_b: boolean) => void;
   bgOverlay: BgOverlayMode;
   setBgOverlay: (_m: BgOverlayMode) => void;
   toggleBgOverlay: () => void;
+
+  // Wallpaper & Modal
   wallpaper: string;
   setWallpaper: (_url: string) => void;
   profileOpen: boolean;
   setProfileOpen: (_open: boolean) => void;
-  currentThemeConfig: ThemeConfig;
-  cycleTheme: () => void;
+
+  // Tactical AI Terminal HUD & Recruiter Speed-Run
+  aiTerminalOpen: boolean;
+  setAiTerminalOpen: (_open: boolean) => void;
+  toggleAiTerminal: () => void;
+  recruiterOpen: boolean;
+  setRecruiterOpen: (_open: boolean) => void;
+  toggleRecruiterOpen: () => void;
+  soundEnabled: boolean;
+  setSoundEnabled: (_enabled: boolean) => void;
+  toggleSound: () => void;
+
+  // Circular GPS Radar Minimap
+  minimapVisible: boolean;
+  setMinimapVisible: (_show: boolean) => void;
+  toggleMinimap: () => void;
+  minimapExpanded: boolean;
+  setMinimapExpanded: (_exp: boolean) => void;
+  toggleMinimapExpanded: () => void;
+
+  // Phase 3: Interactive Heist Planner & Code REPL
+  heistPlannerOpen: boolean;
+  setHeistPlannerOpen: (_open: boolean) => void;
+  toggleHeistPlanner: () => void;
+  codeReplOpen: boolean;
+  setCodeReplOpen: (_open: boolean) => void;
+  toggleCodeRepl: () => void;
+
+  // Phase 4: 3D Constellation Skill Graph
+  skillGraphOpen: boolean;
+  setSkillGraphOpen: (_open: boolean) => void;
+  toggleSkillGraph: () => void;
+
   // Card & Display Controls
   showProfileCard: boolean;
   setShowProfileCard: (_show: boolean) => void;
@@ -278,6 +458,8 @@ interface ThemeContextType {
   cardStyle: CardStyle;
   setCardStyle: (_style: CardStyle) => void;
   cycleCardStyle: () => void;
+
+  // Page Sections Visibility
   visibleSections: VisibleSections;
   toggleSectionVisibility: (_section: keyof VisibleSections) => void;
   resetSectionVisibility: () => void;
@@ -295,10 +477,72 @@ const DEFAULT_SECTIONS: VisibleSections = {
 };
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  // Theme Color Palette
   const [theme, setThemeState] = useState<ThemeId>(() => {
     const saved = localStorage.getItem('gta_theme');
     if (saved && saved in THEMES && saved !== 'vice-ocean') return saved as ThemeId;
     return 'los-santos';
+  });
+
+  // Display Mode: 'dark' | 'light' | 'system'
+  const [mode, setModeState] = useState<ColorMode>(() => {
+    const saved = localStorage.getItem('portfolio_mode') as ColorMode | null;
+    return saved === 'dark' || saved === 'light' || saved === 'system' ? saved : 'system';
+  });
+
+  // System Dark Mode Preference Listener
+  const [systemIsDark, setSystemIsDark] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return true;
+    try {
+      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    } catch {
+      return true;
+    }
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    try {
+      const media = window.matchMedia('(prefers-color-scheme: dark)');
+      const listener = (e: MediaQueryListEvent) => setSystemIsDark(e.matches);
+      if (media.addEventListener) {
+        media.addEventListener('change', listener);
+        return () => media.removeEventListener('change', listener);
+      }
+    } catch {
+      // Ignore if unsupported
+    }
+  }, []);
+
+  const effectiveMode: EffectiveMode = mode === 'system' ? (systemIsDark ? 'dark' : 'light') : mode;
+
+  // Typography Family
+  const [fontStyle, setFontStyleState] = useState<FontStyleId>(() => {
+    const saved = localStorage.getItem('portfolio_font_style') as FontStyleId | null;
+    if (saved === 'modern' || saved === 'cyber' || saved === 'editorial' || saved === 'clean') return saved;
+    return 'modern';
+  });
+
+  // Glassmorphism Refraction Style
+  const [glassStyle, setGlassStyleState] = useState<GlassStyleId>(() => {
+    const saved = localStorage.getItem('portfolio_glass_style') as GlassStyleId | null;
+    if (
+      saved === 'liquid-ios' ||
+      saved === 'liquid-android' ||
+      saved === 'liquid-crystal' ||
+      saved === 'frosted' ||
+      saved === 'minimal' ||
+      saved === 'liquid'
+    ) {
+      return saved === 'liquid' ? 'liquid-ios' : saved;
+    }
+    return 'liquid-ios';
+  });
+
+  const [glassDensity, setGlassDensityState] = useState<GlassDensity>(() => {
+    const saved = localStorage.getItem('portfolio_glass_density') as GlassDensity | null;
+    if (saved === 'clear' || saved === 'balanced' || saved === 'deep') return saved;
+    return 'balanced';
   });
 
   const [textSize, setTextSizeState] = useState<TextSize>(() => {
@@ -315,7 +559,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [bgOverlay, setBgOverlayState] = useState<BgOverlayMode>(() => {
     const saved = localStorage.getItem('gta_bg_overlay');
     if (saved === 'none' || saved === 'subtle' || saved === 'tinted') return saved;
-    // Default to 'none' so user gets clean, natural, un-tinted GTA V background
     return 'none';
   });
 
@@ -356,16 +599,196 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   });
 
   const [profileOpen, setProfileOpen] = useState(false);
+  const [aiTerminalOpen, setAiTerminalOpen] = useState(false);
+  const [recruiterOpen, setRecruiterOpen] = useState(false);
+  const [soundEnabled, setSoundEnabledState] = useState<boolean>(() => {
+    const saved = localStorage.getItem('portfolio_sound_enabled');
+    return saved !== 'false';
+  });
+
+  // Circular GPS Radar Minimap State
+  const [minimapVisible, setMinimapVisibleState] = useState<boolean>(() => {
+    const saved = localStorage.getItem('gta_minimap_visible');
+    return saved !== 'false';
+  });
+  const [minimapExpanded, setMinimapExpandedState] = useState<boolean>(() => {
+    const saved = localStorage.getItem('gta_minimap_expanded');
+    return saved === 'true';
+  });
+
+  const toggleAiTerminal = () => setAiTerminalOpen((prev) => !prev);
+  const toggleRecruiterOpen = () => setRecruiterOpen((prev) => !prev);
+  const setSoundEnabled = (enabled: boolean) => {
+    setSoundEnabledState(enabled);
+    localStorage.setItem('portfolio_sound_enabled', String(enabled));
+  };
+  const toggleSound = () => setSoundEnabled(!soundEnabled);
+
+  const setMinimapVisible = (v: boolean) => {
+    setMinimapVisibleState(v);
+    localStorage.setItem('gta_minimap_visible', String(v));
+  };
+  const toggleMinimap = () => setMinimapVisible(!minimapVisible);
+
+  const setMinimapExpanded = (exp: boolean) => {
+    setMinimapExpandedState(exp);
+    localStorage.setItem('gta_minimap_expanded', String(exp));
+  };
+  const toggleMinimapExpanded = () => setMinimapExpanded(!minimapExpanded);
+
+  const [heistPlannerOpen, setHeistPlannerOpen] = useState(false);
+  const [codeReplOpen, setCodeReplOpen] = useState(false);
+  const [skillGraphOpen, setSkillGraphOpen] = useState(false);
+
+  const toggleHeistPlanner = () => setHeistPlannerOpen((prev) => !prev);
+  const toggleCodeRepl = () => setCodeReplOpen((prev) => !prev);
+  const toggleSkillGraph = () => setSkillGraphOpen((prev) => !prev);
+
+  // Global Keyboard Shortcuts (Ctrl+K for AI Terminal, R for Speed-Run, Esc to close)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const activeEl = document.activeElement;
+      const isInput =
+        activeEl &&
+        (activeEl.tagName === 'INPUT' ||
+          activeEl.tagName === 'TEXTAREA' ||
+          activeEl.getAttribute('contenteditable') === 'true');
+
+      // Esc closes any open modal
+      if (e.key === 'Escape') {
+        setProfileOpen(false);
+        setAiTerminalOpen(false);
+        setRecruiterOpen(false);
+        setHeistPlannerOpen(false);
+        setCodeReplOpen(false);
+        setSkillGraphOpen(false);
+        return;
+      }
+
+      // Ctrl + K or Cmd + K opens AI Terminal
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setAiTerminalOpen((prev) => !prev);
+        return;
+      }
+
+      // 'R' or 'r' opens Recruiter Speed-Run Dashboard when not typing in an input
+      if (
+        !isInput &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        (e.key === 'r' || e.key === 'R')
+      ) {
+        e.preventDefault();
+        setRecruiterOpen((prev) => !prev);
+        return;
+      }
+
+      // 'H' or 'h' opens Interactive Heist Planner when not typing in an input
+      if (
+        !isInput &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        (e.key === 'h' || e.key === 'H')
+      ) {
+        e.preventDefault();
+        setHeistPlannerOpen((prev) => !prev);
+        return;
+      }
+
+      // 'C' or 'c' opens Interactive Code REPL when not typing in an input
+      if (
+        !isInput &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        (e.key === 'c' || e.key === 'C')
+      ) {
+        e.preventDefault();
+        setCodeReplOpen((prev) => !prev);
+        return;
+      }
+
+      // 'M' or 'm' toggles GPS Radar Minimap when not typing in an input
+      if (
+        !isInput &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        (e.key === 'm' || e.key === 'M')
+      ) {
+        e.preventDefault();
+        setMinimapVisibleState((prev) => {
+          const next = !prev;
+          localStorage.setItem('gta_minimap_visible', String(next));
+          return next;
+        });
+        return;
+      }
+
+      // 'G' or 'g' opens 3D Constellation Skill Graph when not typing in an input
+      if (
+        !isInput &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        (e.key === 'g' || e.key === 'G')
+      ) {
+        e.preventDefault();
+        setSkillGraphOpen((prev) => !prev);
+        return;
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const setTheme = (t: ThemeId | 'light' | 'dark') => {
+    if (t === 'light') {
+      setMode('light');
+      return;
+    }
+    if (t === 'dark') {
+      setMode('dark');
+      return;
+    }
     let resolved: ThemeId = 'los-santos';
-    if (t === 'light') resolved = 'vice-light';
-    else if (t === 'dark') resolved = 'vice-dark';
-    else if (t in THEMES) resolved = t as ThemeId;
+    if (t in THEMES) resolved = t as ThemeId;
 
     setThemeState(resolved);
     localStorage.setItem('gta_theme', resolved);
-    localStorage.setItem('theme', resolved === 'vice-light' ? 'light' : 'dark');
+  };
+
+  const setMode = (m: ColorMode) => {
+    setModeState(m);
+    localStorage.setItem('portfolio_mode', m);
+    localStorage.setItem('theme', m === 'system' ? (systemIsDark ? 'dark' : 'light') : m);
+  };
+
+  const cycleMode = () => {
+    const order: ColorMode[] = ['dark', 'light', 'system'];
+    const next = order[(order.indexOf(mode) + 1) % order.length];
+    setMode(next);
+  };
+
+  const setFontStyle = (f: FontStyleId) => {
+    setFontStyleState(f);
+    localStorage.setItem('portfolio_font_style', f);
+  };
+
+  const setGlassStyle = (g: GlassStyleId) => {
+    setGlassStyleState(g);
+    localStorage.setItem('portfolio_glass_style', g);
+  };
+
+  const setGlassDensity = (d: GlassDensity) => {
+    setGlassDensityState(d);
+    localStorage.setItem('portfolio_glass_density', d);
   };
 
   const setTextSize = (s: TextSize) => {
@@ -434,6 +857,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       'vice-neon',
       'pacific-azure',
       'emerald-luxury',
+      'amethyst-royal',
+      'crimson-heist',
       'vice-dark',
       'vice-light',
     ];
@@ -441,66 +866,103 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setTheme(next);
   };
 
-  // Sync design tokens to DOM CSS variables
+  // Sync design tokens to DOM CSS variables & classes
   useEffect(() => {
     const root = document.documentElement;
 
-    // Reset classes
+    // Reset mode classes
+    root.classList.remove('light', 'dark');
+    root.classList.add(effectiveMode);
+
+    // Reset font styles
+    root.classList.remove('font-modern', 'font-cyber', 'font-editorial', 'font-clean');
+    root.classList.add(`font-${fontStyle}`);
+
+    // Reset glass styles
+    root.classList.remove(
+      'glass-liquid',
+      'glass-liquid-ios',
+      'glass-liquid-android',
+      'glass-liquid-crystal',
+      'glass-frosted',
+      'glass-minimal'
+    );
+    root.classList.add(`glass-${glassStyle}`);
+    if (glassStyle === 'liquid-ios' || glassStyle === 'liquid') {
+      root.classList.add('glass-liquid');
+    }
+
+    // Reset glass density
+    root.classList.remove('glass-density-clear', 'glass-density-balanced', 'glass-density-deep');
+    root.classList.add(`glass-density-${glassDensity}`);
+
+    // Reset text scaling and overlay classes
+    root.classList.remove('text-size-normal', 'text-size-large', 'text-size-xlarge');
+    root.classList.add(`text-size-${textSize}`);
+    root.classList.remove('overlay-none', 'overlay-subtle', 'overlay-tinted');
+    root.classList.add(`overlay-${bgOverlay}`);
+
+    // Theme CSS classes
     root.classList.remove(
       'theme-los-santos',
       'theme-vice-neon',
       'theme-pacific-azure',
       'theme-emerald-luxury',
+      'theme-amethyst-royal',
+      'theme-crimson-heist',
       'theme-vice-dark',
       'theme-vice-light',
-      'theme-vice-ocean',
-      'light',
-      'dark',
-      'overlay-none',
-      'overlay-subtle',
-      'overlay-tinted'
+      'theme-vice-ocean'
     );
-    root.classList.remove('text-size-normal', 'text-size-large', 'text-size-xlarge');
-
-    // Add theme & mode classes
     root.classList.add(`theme-${theme}`);
-    root.classList.add(theme === 'vice-light' ? 'light' : 'dark');
-    root.classList.add(`text-size-${textSize}`);
-    root.classList.add(`overlay-${bgOverlay}`);
 
-    // Update CSS variables for full token-based styling
-    const conf = THEMES[theme];
+    // Resolve active palette based on light/dark mode
+    const conf = THEMES[theme] || THEMES['los-santos'];
+    const activePalette = effectiveMode === 'light' ? conf.lightColors : conf.colors;
+
     const setVar = (name: string, hex: string) => {
       const v = hexToRgb(hex);
       root.style.setProperty(`--${name}`, `${v.r} ${v.g} ${v.b}`);
     };
 
-    setVar('background', conf.colors.background);
-    setVar('surface', conf.colors.surface);
-    setVar('surface-card', conf.colors.surfaceCard);
-    setVar('muted', conf.colors.muted);
-    setVar('primary', conf.colors.primary);
-    setVar('accent', conf.colors.accent);
-    setVar('highlight', conf.colors.highlight);
+    setVar('background', activePalette.background);
+    setVar('surface', activePalette.surface);
+    setVar('surface-card', activePalette.surfaceCard);
+    setVar('muted', activePalette.muted);
+    setVar('primary', activePalette.primary);
+    setVar('accent', activePalette.accent);
+    setVar('highlight', activePalette.highlight);
 
     // Font size scaling factors
     if (textSize === 'large') {
-      root.style.setProperty('--font-scale', '1.125');
+      root.style.setProperty('--font-scale', '1.1');
     } else if (textSize === 'xlarge') {
-      root.style.setProperty('--font-scale', '1.25');
+      root.style.setProperty('--font-scale', '1.2');
     } else {
       root.style.setProperty('--font-scale', '1');
     }
-  }, [theme, textSize, bgOverlay]);
+  }, [theme, effectiveMode, fontStyle, glassStyle, glassDensity, textSize, bgOverlay]);
 
   return (
     <ThemeContext.Provider
       value={{
         theme,
         setTheme,
+        cycleTheme,
+        currentThemeConfig: THEMES[theme] || THEMES['los-santos'],
+        mode,
+        setMode,
+        cycleMode,
+        effectiveMode,
+        fontStyle,
+        setFontStyle,
         textSize,
         setTextSize,
         cycleTextSize,
+        glassStyle,
+        setGlassStyle,
+        glassDensity,
+        setGlassDensity,
         bgEffects,
         setBgEffects: (b) => {
           setBgEffects(b);
@@ -513,8 +975,30 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         setWallpaper,
         profileOpen,
         setProfileOpen,
-        currentThemeConfig: THEMES[theme],
-        cycleTheme,
+        aiTerminalOpen,
+        setAiTerminalOpen,
+        toggleAiTerminal,
+        recruiterOpen,
+        setRecruiterOpen,
+        toggleRecruiterOpen,
+        soundEnabled,
+        setSoundEnabled,
+        toggleSound,
+        minimapVisible,
+        setMinimapVisible,
+        toggleMinimap,
+        minimapExpanded,
+        setMinimapExpanded,
+        toggleMinimapExpanded,
+        heistPlannerOpen,
+        setHeistPlannerOpen,
+        toggleHeistPlanner,
+        codeReplOpen,
+        setCodeReplOpen,
+        toggleCodeRepl,
+        skillGraphOpen,
+        setSkillGraphOpen,
+        toggleSkillGraph,
         showProfileCard,
         setShowProfileCard,
         toggleProfileCard,

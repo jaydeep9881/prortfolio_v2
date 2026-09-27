@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Palette,
@@ -11,6 +11,12 @@ import {
   Image,
   Type,
   FileDown,
+  PanelRight,
+  Maximize2,
+  Sun,
+  Moon,
+  Monitor,
+  Droplets,
 } from 'lucide-react';
 import {
   useTheme,
@@ -21,6 +27,10 @@ import {
   BgOverlayMode,
   CARD_STYLES,
   VisibleSections,
+  ColorMode,
+  FontStyleId,
+  GlassStyleId,
+  GlassDensity,
 } from '../context/ThemeContext';
 import config from '../data/config';
 
@@ -28,6 +38,15 @@ export default function ProfileModal() {
   const {
     theme,
     setTheme,
+    mode,
+    setMode,
+    effectiveMode,
+    fontStyle,
+    setFontStyle,
+    glassStyle,
+    setGlassStyle,
+    glassDensity,
+    setGlassDensity,
     textSize,
     setTextSize,
     bgEffects,
@@ -45,10 +64,26 @@ export default function ProfileModal() {
     visibleSections,
     toggleSectionVisibility,
     resetSectionVisibility,
+    soundEnabled,
+    toggleSound,
+    minimapVisible,
+    toggleMinimap,
   } = useTheme();
 
   const [customUrl, setCustomUrl] = useState('');
   const [customError, setCustomError] = useState('');
+  const [dockPosition, setDockPosition] = useState<'drawer' | 'center'>('drawer');
+  const [isPreviewing, setIsPreviewing] = useState(false);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setProfileOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [setProfileOpen]);
 
   if (!profileOpen) return null;
 
@@ -64,61 +99,138 @@ export default function ProfileModal() {
     }
   };
 
-  // Unique theme list for buttons (deduplicating vice-ocean alias)
+  // Full 8 high-contrast luxury theme options
   const themeKeys: ThemeId[] = [
     'los-santos',
     'vice-neon',
     'pacific-azure',
     'emerald-luxury',
+    'amethyst-royal',
+    'crimson-heist',
     'vice-dark',
     'vice-light',
   ];
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[90] flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-        {/* Backdrop Blur */}
+      {/* Live Preview Mode Floating Indicator when user holds the preview button */}
+      {isPreviewing && (
+        <motion.div
+          initial={{ opacity: 0, y: 30, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 30, scale: 0.9 }}
+          className="fixed bottom-8 left-1/2 -translate-x-1/2 z-[100] px-5 py-2.5 rounded-full bg-black/85 border border-primary/60 backdrop-blur-xl shadow-2xl flex items-center gap-2.5 text-primary font-mono text-xs font-bold pointer-events-none"
+        >
+          <Eye className="w-4 h-4 text-emerald-400 animate-pulse" />
+          <span>LIVE WALLPAPER PREVIEW — RELEASE MOUSE TO RETURN</span>
+        </motion.div>
+      )}
+
+      <div
+        className={`fixed inset-0 z-[90] ${
+          dockPosition === 'drawer'
+            ? 'pointer-events-none'
+            : 'flex items-center justify-center p-3 sm:p-6 overflow-y-auto pointer-events-none'
+        }`}
+      >
+        {/* Transparent Click-Dismiss Layer: ZERO BLUR on the main page so the user can see all live changes with 100% clarity! */}
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          animate={{ opacity: isPreviewing ? 0 : 1 }}
           exit={{ opacity: 0 }}
           onClick={() => setProfileOpen(false)}
-          className="fixed inset-0 bg-black/80 backdrop-blur-xl"
+          className={`fixed inset-0 pointer-events-auto transition-opacity duration-200 ${
+            dockPosition === 'drawer'
+              ? 'bg-transparent backdrop-blur-none pointer-events-auto'
+              : 'bg-black/40 backdrop-blur-none pointer-events-auto'
+          }`}
         />
 
-        {/* Modal Window (Luxury Glass Control Center) */}
+        {/* Customizer Panel: Docked to Right (default) or Centered Window */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-          className="relative w-full max-w-2xl glass-dock border border-white/10 rounded-3xl shadow-2xl overflow-hidden z-10 my-8 text-white backdrop-blur-3xl"
+          initial={
+            dockPosition === 'drawer'
+              ? { x: '100%', opacity: 0 }
+              : { scale: 0.95, y: 20, opacity: 0 }
+          }
+          animate={
+            dockPosition === 'drawer'
+              ? { x: isPreviewing ? '100%' : '0%', opacity: isPreviewing ? 0 : 1 }
+              : { scale: isPreviewing ? 0.95 : 1, y: 0, opacity: isPreviewing ? 0 : 1 }
+          }
+          exit={
+            dockPosition === 'drawer'
+              ? { x: '100%', opacity: 0 }
+              : { scale: 0.95, y: 20, opacity: 0 }
+          }
+          transition={{ type: 'spring', damping: 28, stiffness: 280 }}
+          className={`pointer-events-auto glass-dock border-white/10 shadow-2xl text-white backdrop-blur-2xl z-10 flex flex-col ${
+            dockPosition === 'drawer'
+              ? 'fixed inset-y-0 right-0 w-full max-w-xl sm:max-w-2xl h-full border-l'
+              : 'relative w-full max-w-2xl max-h-[90vh] rounded-3xl border my-8 overflow-hidden'
+          }`}
         >
           {/* Header Bar */}
-          <div className="border-b border-white/10 px-6 py-4 flex items-center justify-between bg-white/[0.02]">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-xl bg-primary/20 border border-primary/40 flex items-center justify-center text-primary">
+          <div className="border-b border-white/10 px-5 sm:px-6 py-4 flex items-center justify-between bg-white/[0.02] shrink-0 gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-8 h-8 rounded-xl bg-primary/20 border border-primary/40 flex items-center justify-center text-primary shrink-0">
                 <Sliders className="w-4 h-4" />
               </div>
-              <div>
-                <h2 className="font-display font-extrabold text-base sm:text-lg tracking-tight text-white uppercase">
+              <div className="min-w-0">
+                <h2 className="font-display font-extrabold text-sm sm:text-base tracking-tight text-white uppercase truncate">
                   PORTFOLIO CUSTOMIZER &amp; PROFILE HUD
                 </h2>
-                <p className="text-[11px] font-mono text-slate-400">
+                <p className="text-[10px] sm:text-[11px] font-mono text-slate-400 truncate">
                   GTA V LOS SANTOS LUXURY EDITION
                 </p>
               </div>
             </div>
-            <button
-              onClick={() => setProfileOpen(false)}
-              className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 border border-transparent hover:border-white/10 transition-all font-mono text-xs flex items-center gap-1"
-            >
-              <span>ESC</span>
-              <X className="w-4 h-4" />
-            </button>
+
+            {/* Actions: Hold to Preview + Dock Toggle + Close */}
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              {/* Hold to Preview Button */}
+              <button
+                onMouseDown={() => setIsPreviewing(true)}
+                onMouseUp={() => setIsPreviewing(false)}
+                onTouchStart={() => setIsPreviewing(true)}
+                onTouchEnd={() => setIsPreviewing(false)}
+                onMouseLeave={() => setIsPreviewing(false)}
+                title="Click and hold to preview the background wallpaper without closing"
+                aria-label="Hold to preview background"
+                className="px-2.5 sm:px-3 py-1.5 rounded-xl border border-primary/40 bg-primary/10 hover:bg-primary/20 text-primary font-mono text-xs font-bold flex items-center gap-1.5 transition-all select-none active:scale-95"
+              >
+                <Eye className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline text-[11px]">HOLD TO PREVIEW</span>
+              </button>
+
+              {/* Dock Layout Switcher (Drawer vs Center Modal) */}
+              <button
+                onClick={() => setDockPosition(dockPosition === 'drawer' ? 'center' : 'drawer')}
+                title={dockPosition === 'drawer' ? 'Switch to Center Modal' : 'Dock to Right Sidebar'}
+                aria-label="Toggle modal dock layout"
+                className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 border border-transparent hover:border-white/10 transition-colors"
+              >
+                {dockPosition === 'drawer' ? (
+                  <Maximize2 className="w-4 h-4" />
+                ) : (
+                  <PanelRight className="w-4 h-4" />
+                )}
+              </button>
+
+              {/* Close Button */}
+              <button
+                onClick={() => setProfileOpen(false)}
+                title="Close Customizer (ESC)"
+                aria-label="Close Customizer"
+                className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 border border-transparent hover:border-white/10 transition-all font-mono text-xs flex items-center gap-1"
+              >
+                <span className="hidden sm:inline">ESC</span>
+                <X className="w-4 h-4" />
+              </button>
+            </div>
           </div>
 
-          <div className="p-6 space-y-6 max-h-[80vh] overflow-y-auto">
+          <div className="p-5 sm:p-6 space-y-6 flex-1 overflow-y-auto">
             {/* Character Header Card */}
             <div className="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-2xl bg-white/[0.03] border border-white/10">
               <div className="relative w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 rounded-2xl border-2 border-primary/60 overflow-hidden shadow-lg">
@@ -149,7 +261,398 @@ export default function ProfileModal() {
               </div>
             </div>
 
-            {/* 1. BLUE OVERLAY REMOVAL / ADJUSTMENT SECTION */}
+            {/* 1. APPEARANCE MODE (LIGHT / DARK / SYSTEM DEFAULT) */}
+            <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
+              <div className="flex items-center justify-between mb-2">
+                <label className="font-display text-sm font-bold text-white tracking-wide flex items-center gap-2">
+                  <Sun className="w-4 h-4 text-primary" />
+                  <span>APPEARANCE MODE</span>
+                </label>
+                <span className="text-xs font-mono font-bold text-primary uppercase">
+                  CURRENT: {mode === 'system' ? `SYSTEM AUTO (${effectiveMode})` : mode}
+                </span>
+              </div>
+              <p className="text-xs text-slate-300 mb-4 font-normal">
+                Independent light and dark mode display settings, with automatic detection according to your browser preference.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                {(
+                  [
+                    {
+                      id: 'light' as ColorMode,
+                      label: 'Light Mode',
+                      badge: 'DAYLIGHT',
+                      desc: 'Crisp daylight clarity with high-contrast surfaces',
+                      icon: Sun,
+                    },
+                    {
+                      id: 'dark' as ColorMode,
+                      label: 'Dark Mode',
+                      badge: 'OBSIDIAN',
+                      desc: 'Cinematic dark tone with glowing neon highlights',
+                      icon: Moon,
+                    },
+                    {
+                      id: 'system' as ColorMode,
+                      label: 'System Auto',
+                      badge: 'BROWSER',
+                      desc: 'Automatically matches your browser or OS preference',
+                      icon: Monitor,
+                    },
+                  ]
+                ).map((opt) => {
+                  const Icon = opt.icon;
+                  const isSelected = mode === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      onClick={() => setMode(opt.id)}
+                      className={`p-3 text-left rounded-xl border transition-all duration-200 flex flex-col justify-between ${
+                        isSelected
+                          ? 'border-primary bg-primary/20 text-white shadow-lg shadow-primary/20 ring-1 ring-primary'
+                          : 'border-white/10 bg-white/[0.02] text-slate-300 hover:border-white/30 hover:bg-white/[0.05]'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="flex items-center gap-2">
+                          <Icon className={`w-4 h-4 ${isSelected ? 'text-primary' : 'text-slate-400'}`} />
+                          <span className="font-display font-bold text-xs text-white">{opt.label}</span>
+                        </div>
+                        <span className="font-mono text-[9px] font-semibold text-primary bg-primary/20 px-1.5 py-0.5 rounded border border-primary/30">
+                          {opt.badge}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-slate-400 leading-snug">{opt.desc}</p>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 2. THEME COLOR PALETTE (EXPANDED TO 8 HIGH-CONTRAST PALETTES) */}
+            <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
+              <div className="flex items-center justify-between mb-2">
+                <label className="font-display text-sm font-bold text-white tracking-wide flex items-center gap-2">
+                  <Palette className="w-4 h-4 text-primary" />
+                  <span>THEME COLOR PALETTE</span>
+                </label>
+                <span className="text-xs text-primary font-mono font-bold uppercase">
+                  ACTIVE: {THEMES[theme]?.name}
+                </span>
+              </div>
+              <p className="text-xs text-slate-300 mb-4 font-normal">
+                Curated high-contrast luxury palettes designed for GTA V Los Santos scenery, adapting seamlessly to light and dark modes.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {themeKeys.map((themeKey) => {
+                  const t = THEMES[themeKey];
+                  const isSelected = theme === themeKey;
+                  const activeThemePalette = effectiveMode === 'light' ? t.lightColors : t.colors;
+                  return (
+                    <button
+                      key={themeKey}
+                      onClick={() => setTheme(themeKey)}
+                      className={`text-left p-3.5 rounded-xl border transition-all duration-200 flex items-start gap-3 relative ${
+                        isSelected
+                          ? 'border-primary bg-primary/20 shadow-lg shadow-primary/20 ring-1 ring-primary'
+                          : 'border-white/10 bg-white/[0.02] hover:border-white/30 hover:bg-white/[0.05]'
+                      }`}
+                    >
+                      {/* Luxury Visual Swatch */}
+                      <div
+                        className="w-10 h-10 rounded-xl p-1 border border-white/15 flex items-center justify-center shrink-0 shadow-inner mt-0.5"
+                        style={{
+                          background: `linear-gradient(135deg, ${activeThemePalette.surfaceCard}, ${activeThemePalette.surface})`,
+                        }}
+                      >
+                        <div
+                          className="w-7 h-7 rounded-lg shadow-sm flex items-center justify-center border border-white/20"
+                          style={{
+                            background: `linear-gradient(135deg, ${activeThemePalette.primary}, ${activeThemePalette.accent})`,
+                          }}
+                        >
+                          <Sparkles className="w-3.5 h-3.5 text-black/80" />
+                        </div>
+                      </div>
+
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="font-display font-bold text-sm text-white">
+                            {t.name}
+                          </span>
+                          {isSelected ? (
+                            <span className="font-mono text-[9px] text-primary bg-primary/20 px-1.5 py-0.5 rounded border border-primary/40 font-bold">
+                              ACTIVE
+                            </span>
+                          ) : (
+                            <span className="font-mono text-[9px] text-slate-400 bg-white/5 px-1.5 py-0.5 rounded border border-white/10 font-medium">
+                              {t.badge}
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-xs text-slate-300 mt-1 font-normal leading-relaxed">
+                          {t.description}
+                        </p>
+                        {/* Dynamic Mode-Sensitive Color Swatch Dots */}
+                        <div className="flex gap-1.5 mt-2.5">
+                          <span
+                            className="w-4 h-4 rounded-full border border-white/30 shadow-sm"
+                            style={{ backgroundColor: activeThemePalette.primary }}
+                            title="Primary Color"
+                          />
+                          <span
+                            className="w-4 h-4 rounded-full border border-white/30 shadow-sm"
+                            style={{ backgroundColor: activeThemePalette.accent }}
+                            title="Accent Color"
+                          />
+                          <span
+                            className="w-4 h-4 rounded-full border border-white/30 shadow-sm"
+                            style={{ backgroundColor: activeThemePalette.highlight }}
+                            title="Highlight Color"
+                          />
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 3. TYPOGRAPHY (FONT STYLE & SCALING) */}
+            <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4">
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <label className="font-display text-sm font-bold text-white tracking-wide flex items-center gap-2">
+                    <Type className="w-4 h-4 text-primary" />
+                    <span>FONT STYLE (TYPOGRAPHY FAMILY)</span>
+                  </label>
+                  <span className="text-xs text-primary font-mono font-bold uppercase">
+                    ACTIVE: {fontStyle.toUpperCase()}
+                  </span>
+                </div>
+                <p className="text-xs text-slate-300 mb-3 font-normal">
+                  Select your preferred typographic character aesthetic across all headers, HUD telemetry, and body content.
+                </p>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  {(
+                    [
+                      {
+                        id: 'modern' as FontStyleId,
+                        label: 'Modern Sans',
+                        font: 'Plus Jakarta Sans',
+                        desc: 'Crisp contemporary geometric',
+                      },
+                      {
+                        id: 'cyber' as FontStyleId,
+                        label: 'Cyber HUD Mono',
+                        font: 'JetBrains Mono',
+                        desc: 'Tactical terminal telemetry',
+                      },
+                      {
+                        id: 'editorial' as FontStyleId,
+                        label: 'Editorial Luxe',
+                        font: 'Outfit',
+                        desc: 'Premium luxury publication',
+                      },
+                      {
+                        id: 'clean' as FontStyleId,
+                        label: 'Clean System',
+                        font: 'Inter',
+                        desc: 'Executive product readability',
+                      },
+                    ]
+                  ).map((f) => {
+                    const isSelected = fontStyle === f.id;
+                    return (
+                      <button
+                        key={f.id}
+                        onClick={() => setFontStyle(f.id)}
+                        className={`p-3 text-left rounded-xl border transition-all duration-200 ${
+                          isSelected
+                            ? 'border-primary bg-primary/20 text-white shadow-lg shadow-primary/20 ring-1 ring-primary'
+                            : 'border-white/10 bg-white/[0.02] text-slate-300 hover:border-white/30 hover:bg-white/[0.05]'
+                        }`}
+                      >
+                        <div className="font-display font-bold text-xs text-white">{f.label}</div>
+                        <div className="text-[10px] font-mono text-primary mt-1 font-semibold">{f.font}</div>
+                        <div className="text-[10px] text-slate-400 mt-1 leading-snug">{f.desc}</div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Text Sizing Controls */}
+              <div className="pt-3 border-t border-white/10">
+                <div className="flex items-center justify-between mb-2">
+                  <label className="font-display text-xs font-bold text-white tracking-wide uppercase">
+                    ADJUSTABLE TEXT SIZING
+                  </label>
+                  <span className="text-xs text-slate-400 font-mono">
+                    CURRENT: {textSize.toUpperCase()}
+                  </span>
+                </div>
+                <div className="grid grid-cols-3 gap-3">
+                  {(
+                    [
+                      { id: 'normal' as TextSize, label: 'Default (100%)', scale: '100%' },
+                      { id: 'large' as TextSize, label: 'Large (110%)', scale: '110%' },
+                      { id: 'xlarge' as TextSize, label: 'Extra Large (120%)', scale: '120%' },
+                    ]
+                  ).map((size) => (
+                    <button
+                      key={size.id}
+                      onClick={() => setTextSize(size.id)}
+                      className={`py-3 px-2 rounded-xl border text-center transition-all duration-200 ${
+                        textSize === size.id
+                          ? 'border-primary bg-primary/20 text-white font-bold'
+                          : 'border-white/10 bg-white/[0.02] text-slate-400 hover:border-white/30 hover:text-white'
+                      }`}
+                    >
+                      <div className="font-display font-semibold text-xs sm:text-sm">{size.label}</div>
+                      <div className="font-mono text-xs text-primary font-bold mt-0.5">{size.scale}</div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* 4. LIQUID GLASS EFFECT & VISUAL FX (IOS / ANDROID / CRYSTAL / VELVET) */}
+            <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4">
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <label className="font-display text-sm font-bold text-white tracking-wide flex items-center gap-2">
+                    <Droplets className="w-4 h-4 text-primary" />
+                    <span>LIQUID GLASS EFFECT &amp; VISUAL FX</span>
+                  </label>
+                  <span className="text-xs text-primary font-mono font-bold uppercase">
+                    ACTIVE: {glassStyle.replace('liquid-', '').toUpperCase()}
+                  </span>
+                </div>
+                <p className="text-xs text-slate-300 mb-3 font-normal">
+                  State-of-the-art glass systems inspired by Apple iOS Liquid Glass, Android Material You dynamic tinting, and crystal clear transparency.
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {(
+                    [
+                      {
+                        id: 'liquid-ios' as GlassStyleId,
+                        label: 'Apple iOS Liquid Glass',
+                        badge: 'VISION LIQUID',
+                        desc: 'Specular iridescent refraction, fluid top rim light, and multi-layer optical depth',
+                      },
+                      {
+                        id: 'liquid-android' as GlassStyleId,
+                        label: 'Android Dynamic Glass',
+                        badge: 'MATERIAL YOU',
+                        desc: 'Adaptive ambient tint infused with active theme colors and smooth luminous edges',
+                      },
+                      {
+                        id: 'liquid-crystal' as GlassStyleId,
+                        label: 'Crystal Ultra-Clear Glass',
+                        badge: 'TRANSPARENT',
+                        desc: 'Ultra-high transparency with diamond-cut borders for maximum wallpaper visibility',
+                      },
+                      {
+                        id: 'frosted' as GlassStyleId,
+                        label: 'Frosted Velvet Matte',
+                        badge: 'SOFT SATIN',
+                        desc: 'Deep satin diffusion with smooth background dispersion and balanced contrast',
+                      },
+                      {
+                        id: 'minimal' as GlassStyleId,
+                        label: 'Minimal Clean',
+                        badge: 'CLEAN TRANS',
+                        desc: 'Ultra-lightweight border definition with balanced contrast and low blur',
+                      },
+                    ]
+                  ).map((g) => {
+                    const isSelected = glassStyle === g.id || (g.id === 'liquid-ios' && glassStyle === 'liquid');
+                    return (
+                      <button
+                        key={g.id}
+                        onClick={() => setGlassStyle(g.id)}
+                        className={`p-3 text-left rounded-xl border transition-all duration-200 flex flex-col justify-between ${
+                          isSelected
+                            ? 'border-primary bg-primary/20 text-white shadow-lg shadow-primary/20 ring-1 ring-primary'
+                            : 'border-white/10 bg-white/[0.02] text-slate-300 hover:border-white/30 hover:bg-white/[0.05]'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between mb-1.5">
+                          <span className="font-display font-bold text-xs text-white">{g.label}</span>
+                          <span className="font-mono text-[9px] font-semibold text-primary bg-primary/20 px-1.5 py-0.5 rounded border border-primary/30">
+                            {g.badge}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-slate-400 leading-snug">{g.desc}</p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Glass Density & Opacity System */}
+              <div className="pt-3 border-t border-white/10">
+                <div className="flex items-center justify-between mb-2">
+                  <label className="font-display text-xs font-bold text-white tracking-wide uppercase">
+                    GLASS DENSITY &amp; OPACITY
+                  </label>
+                  <span className="text-xs text-slate-400 font-mono uppercase">
+                    CURRENT: {glassDensity.toUpperCase()}
+                  </span>
+                </div>
+                <div className="grid grid-cols-3 gap-2.5">
+                  {(
+                    [
+                      { id: 'clear' as GlassDensity, label: 'Crystal Clear', desc: '40% density (High visibility)' },
+                      { id: 'balanced' as GlassDensity, label: 'Balanced Luxe', desc: '65% density (Recommended)' },
+                      { id: 'deep' as GlassDensity, label: 'Deep Contrast', desc: '85% density (Text priority)' },
+                    ]
+                  ).map((d) => (
+                    <button
+                      key={d.id}
+                      onClick={() => setGlassDensity(d.id)}
+                      className={`p-2.5 rounded-xl border text-center transition-all duration-200 ${
+                        glassDensity === d.id
+                          ? 'border-primary bg-primary/20 text-white font-bold'
+                          : 'border-white/10 bg-white/[0.02] text-slate-400 hover:border-white/30 hover:text-white'
+                      }`}
+                    >
+                      <div className="font-display font-semibold text-xs text-white">{d.label}</div>
+                      <div className="text-[9px] text-slate-400 mt-0.5">{d.desc}</div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Ambient Parallax Effects Toggle */}
+              <div className="pt-3 border-t border-white/10 flex items-center justify-between">
+                <div>
+                  <div className="font-display font-bold text-xs sm:text-sm text-white">
+                    Parallax &amp; Motion Drift
+                  </div>
+                  <div className="text-xs text-slate-400 mt-0.5">
+                    Subtle mouse-tracking background movement
+                  </div>
+                </div>
+                <button
+                  onClick={() => setBgEffects(!bgEffects)}
+                  className={`px-3.5 py-1.5 rounded-lg font-mono text-xs font-bold border transition-colors ${
+                    bgEffects
+                      ? 'border-emerald-500/40 bg-emerald-500/20 text-emerald-400'
+                      : 'border-white/10 bg-black/40 text-slate-500'
+                  }`}
+                >
+                  {bgEffects ? 'ENABLED' : 'DISABLED'}
+                </button>
+              </div>
+            </div>
+
+            {/* 5. BLUE OVERLAY REMOVAL / ADJUSTMENT SECTION */}
             <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
               <div className="flex items-center justify-between mb-2">
                 <label className="font-display text-sm font-bold text-white tracking-wide flex items-center gap-2">
@@ -200,7 +703,7 @@ export default function ProfileModal() {
               </div>
             </div>
 
-            {/* 2. BACKGROUND IMAGE SELECTION (FROM INTERNET & LOCAL) */}
+            {/* 6. BACKGROUND IMAGE SELECTION (FROM INTERNET & LOCAL) */}
             <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
               <div className="flex items-center justify-between mb-2">
                 <label className="font-display text-sm font-bold text-white tracking-wide flex items-center gap-2">
@@ -278,7 +781,7 @@ export default function ProfileModal() {
               </form>
             </div>
 
-            {/* 3. HERO PROFILE CARD DESIGN SELECTOR (GTA V HUD STYLES) */}
+            {/* 7. HERO PROFILE CARD DESIGN SELECTOR (GTA V HUD STYLES) */}
             <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
               <div className="flex items-center justify-between mb-2">
                 <label className="font-display text-sm font-bold text-white tracking-wide flex items-center gap-2">
@@ -328,7 +831,7 @@ export default function ProfileModal() {
               </div>
             </div>
 
-            {/* 4. PAGE DISPLAY & SHOW/HIDE CONTROLS */}
+            {/* 8. PAGE DISPLAY & SHOW/HIDE CONTROLS */}
             <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
               <div className="flex items-center justify-between mb-2">
                 <label className="font-display text-sm font-bold text-white tracking-wide flex items-center gap-2">
@@ -371,6 +874,54 @@ export default function ProfileModal() {
                 </button>
               </div>
 
+              {/* GPS Radar Minimap Toggle */}
+              <div className="flex items-center justify-between p-3.5 rounded-xl bg-white/[0.02] border border-white/10 mb-3">
+                <div>
+                  <div className="font-display font-bold text-sm text-white">
+                    CIRCULAR GPS RADAR MINIMAP HUD
+                  </div>
+                  <div className="text-xs text-slate-400 mt-0.5">
+                    {minimapVisible
+                      ? 'Docked in bottom corner with live waypoints, radar sweep & HP/Armor gauges [M]'
+                      : 'Hidden from view (Press M anytime to restore)'}
+                  </div>
+                </div>
+                <button
+                  onClick={toggleMinimap}
+                  className={`px-3 py-1.5 rounded-lg font-mono text-xs font-bold border transition-colors ${
+                    minimapVisible
+                      ? 'border-emerald-500/40 bg-emerald-500/20 text-emerald-400'
+                      : 'border-amber-500/40 bg-amber-500/20 text-amber-300'
+                  }`}
+                >
+                  {minimapVisible ? 'VISIBLE [ON]' : 'HIDDEN [OFF]'}
+                </button>
+              </div>
+
+              {/* Tactical Audio Feedback Toggle */}
+              <div className="flex items-center justify-between p-3.5 rounded-xl bg-white/[0.02] border border-white/10 mb-3">
+                <div>
+                  <div className="font-display font-bold text-sm text-white">
+                    TACTICAL WEB AUDIO FEEDBACK
+                  </div>
+                  <div className="text-xs text-slate-400 mt-0.5">
+                    {soundEnabled
+                      ? 'Subtle sci-fi UI micro-clicks, terminal key strokes, and radar lock pings'
+                      : 'Muted (Zero audio playback)'}
+                  </div>
+                </div>
+                <button
+                  onClick={toggleSound}
+                  className={`px-3 py-1.5 rounded-lg font-mono text-xs font-bold border transition-colors ${
+                    soundEnabled
+                      ? 'border-emerald-500/40 bg-emerald-500/20 text-emerald-400'
+                      : 'border-amber-500/40 bg-amber-500/20 text-amber-300'
+                  }`}
+                >
+                  {soundEnabled ? 'ENABLED [ON]' : 'MUTED [OFF]'}
+                </button>
+              </div>
+
               {/* Section Visibility Chips */}
               <div>
                 <span className="block text-[11px] font-mono text-slate-400 mb-2 uppercase">
@@ -407,153 +958,6 @@ export default function ProfileModal() {
                   })}
                 </div>
               </div>
-            </div>
-
-            {/* 5. THEME COLOR PALETTE */}
-            <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
-              <div className="flex items-center justify-between mb-3">
-                <label className="font-display text-sm font-bold text-white tracking-wide flex items-center gap-2">
-                  <Palette className="w-4 h-4 text-primary" />
-                  <span>THEME COLOR PALETTE</span>
-                </label>
-                <span className="text-xs text-primary font-mono font-bold">
-                  ACTIVE: {THEMES[theme]?.name}
-                </span>
-              </div>
-              <p className="text-xs text-slate-300 mb-4 font-normal">
-                Curated high-contrast luxury palettes designed for GTA V Los Santos scenery.
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {themeKeys.map((themeKey) => {
-                  const t = THEMES[themeKey];
-                  const isSelected = theme === themeKey;
-                  return (
-                    <button
-                      key={themeKey}
-                      onClick={() => setTheme(themeKey)}
-                      className={`text-left p-3.5 rounded-xl border transition-all duration-200 flex items-start gap-3 relative ${
-                        isSelected
-                          ? 'border-primary bg-primary/20 shadow-lg shadow-primary/20 ring-1 ring-primary'
-                          : 'border-white/10 bg-white/[0.02] hover:border-white/30 hover:bg-white/[0.05]'
-                      }`}
-                    >
-                      {/* Modern Luxury Visual Swatch */}
-                      <div
-                        className="w-10 h-10 rounded-xl p-1 border border-white/15 flex items-center justify-center shrink-0 shadow-inner mt-0.5"
-                        style={{
-                          background: `linear-gradient(135deg, ${t.colors.surfaceCard}, ${t.colors.surface})`,
-                        }}
-                      >
-                        <div
-                          className="w-7 h-7 rounded-lg shadow-sm flex items-center justify-center border border-white/20"
-                          style={{
-                            background: `linear-gradient(135deg, ${t.colors.primary}, ${t.colors.accent})`,
-                          }}
-                        >
-                          <Sparkles className="w-3.5 h-3.5 text-black/80" />
-                        </div>
-                      </div>
-
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between gap-1">
-                          <span className="font-display font-bold text-sm text-white">
-                            {t.name}
-                          </span>
-                          {isSelected ? (
-                            <span className="font-mono text-[9px] text-primary bg-primary/20 px-1.5 py-0.5 rounded border border-primary/40 font-bold">
-                              ACTIVE
-                            </span>
-                          ) : (
-                            <span className="font-mono text-[9px] text-slate-400 bg-white/5 px-1.5 py-0.5 rounded border border-white/10 font-medium">
-                              {t.badge}
-                            </span>
-                          )}
-                        </div>
-                        <p className="text-xs text-slate-300 mt-1 font-normal leading-relaxed">
-                          {t.description}
-                        </p>
-                        {/* Color Swatch Dots */}
-                        <div className="flex gap-1.5 mt-2.5">
-                          <span
-                            className="w-4 h-4 rounded-full border border-white/30 shadow-sm"
-                            style={{ backgroundColor: t.colors.primary }}
-                            title="Primary Color"
-                          />
-                          <span
-                            className="w-4 h-4 rounded-full border border-white/30 shadow-sm"
-                            style={{ backgroundColor: t.colors.accent }}
-                            title="Accent Color"
-                          />
-                          <span
-                            className="w-4 h-4 rounded-full border border-white/30 shadow-sm"
-                            style={{ backgroundColor: t.colors.highlight }}
-                            title="Highlight Color"
-                          />
-                        </div>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* 6. ADJUSTABLE TEXT SIZING */}
-            <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
-              <div className="flex items-center justify-between mb-3">
-                <label className="font-display text-sm font-bold text-white tracking-wide flex items-center gap-2">
-                  <Type className="w-4 h-4 text-primary" />
-                  <span>ADJUSTABLE TEXT SIZING</span>
-                </label>
-                <span className="text-xs text-slate-400 font-mono">
-                  CURRENT: {textSize.toUpperCase()}
-                </span>
-              </div>
-
-              <div className="grid grid-cols-3 gap-3">
-                {(
-                  [
-                    { id: 'normal', label: 'Regular', scale: '100%' },
-                    { id: 'large', label: 'Large', scale: '110%' },
-                    { id: 'xlarge', label: 'Extra Large', scale: '120%' },
-                  ] as Array<{ id: TextSize; label: string; scale: string }>
-                ).map((size) => (
-                  <button
-                    key={size.id}
-                    onClick={() => setTextSize(size.id)}
-                    className={`py-3 px-2 rounded-xl border text-center transition-all duration-200 ${
-                      textSize === size.id
-                        ? 'border-primary bg-primary/20 text-white font-bold'
-                        : 'border-white/10 bg-white/[0.02] text-slate-400 hover:border-white/30 hover:text-white'
-                    }`}
-                  >
-                    <div className="font-display font-semibold text-sm">{size.label}</div>
-                    <div className="font-mono text-xs text-primary font-bold">{size.scale}</div>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Ambient Parallax Effects Toggle */}
-            <div className="flex items-center justify-between p-4 rounded-2xl bg-white/[0.02] border border-white/10">
-              <div>
-                <div className="font-display font-bold text-sm text-white">
-                  Parallax &amp; Motion Drift
-                </div>
-                <div className="text-xs text-slate-400">
-                  Subtle mouse-tracking background movement
-                </div>
-              </div>
-              <button
-                onClick={() => setBgEffects(!bgEffects)}
-                className={`px-3.5 py-1.5 rounded-lg font-mono text-xs font-bold border transition-colors ${
-                  bgEffects
-                    ? 'border-emerald-500/40 bg-emerald-500/20 text-emerald-400'
-                    : 'border-white/10 bg-black/40 text-slate-500'
-                }`}
-              >
-                {bgEffects ? 'ENABLED' : 'DISABLED'}
-              </button>
             </div>
 
             {/* Actions Footer */}
