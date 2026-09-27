@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 
 const TIPS = [
   'INITIALIZING VICE CITY ENVIRONMENT...',
@@ -59,9 +60,10 @@ export default function GTALoadingScreen({ onComplete }: { onComplete?: () => vo
         {onComplete && (
           <button
             onClick={onComplete}
-            className="font-hud text-xs text-gray-300 hover:text-accent border border-accent/40 px-3 py-1 hover:border-accent transition-colors"
+            className="font-hud text-xs text-gray-300 hover:text-accent border border-accent/40 px-3 py-1 hover:border-accent transition-colors inline-flex items-center gap-1.5"
           >
-            SKIP [SPACE] ➔
+            <span>SKIP [SPACE]</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </button>
         )}
       </div>

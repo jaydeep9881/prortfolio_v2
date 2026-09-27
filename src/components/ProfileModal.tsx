@@ -409,12 +409,12 @@ export default function ProfileModal() {
               </div>
             </div>
 
-            {/* 5. TOKEN-BASED THEME SELECTOR */}
+            {/* 5. THEME COLOR PALETTE */}
             <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
               <div className="flex items-center justify-between mb-3">
                 <label className="font-display text-sm font-bold text-white tracking-wide flex items-center gap-2">
                   <Palette className="w-4 h-4 text-primary" />
-                  <span>SELECT THEME (TOKEN-BASED)</span>
+                  <span>THEME COLOR PALETTE</span>
                 </label>
                 <span className="text-xs text-primary font-mono font-bold">
                   ACTIVE: {THEMES[theme]?.name}
@@ -438,19 +438,39 @@ export default function ProfileModal() {
                           : 'border-white/10 bg-white/[0.02] hover:border-white/30 hover:bg-white/[0.05]'
                       }`}
                     >
-                      <span className="text-2xl mt-0.5">{t.badge}</span>
+                      {/* Modern Luxury Visual Swatch */}
+                      <div
+                        className="w-10 h-10 rounded-xl p-1 border border-white/15 flex items-center justify-center shrink-0 shadow-inner mt-0.5"
+                        style={{
+                          background: `linear-gradient(135deg, ${t.colors.surfaceCard}, ${t.colors.surface})`,
+                        }}
+                      >
+                        <div
+                          className="w-7 h-7 rounded-lg shadow-sm flex items-center justify-center border border-white/20"
+                          style={{
+                            background: `linear-gradient(135deg, ${t.colors.primary}, ${t.colors.accent})`,
+                          }}
+                        >
+                          <Sparkles className="w-3.5 h-3.5 text-black/80" />
+                        </div>
+                      </div>
+
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-center justify-between gap-1">
                           <span className="font-display font-bold text-sm text-white">
                             {t.name}
                           </span>
-                          {isSelected && (
+                          {isSelected ? (
                             <span className="font-mono text-[9px] text-primary bg-primary/20 px-1.5 py-0.5 rounded border border-primary/40 font-bold">
                               ACTIVE
                             </span>
+                          ) : (
+                            <span className="font-mono text-[9px] text-slate-400 bg-white/5 px-1.5 py-0.5 rounded border border-white/10 font-medium">
+                              {t.badge}
+                            </span>
                           )}
                         </div>
-                        <p className="text-xs text-slate-300 mt-1 line-clamp-1 font-normal">
+                        <p className="text-xs text-slate-300 mt-1 font-normal leading-relaxed">
                           {t.description}
                         </p>
                         {/* Color Swatch Dots */}
@@ -458,17 +478,17 @@ export default function ProfileModal() {
                           <span
                             className="w-4 h-4 rounded-full border border-white/30 shadow-sm"
                             style={{ backgroundColor: t.colors.primary }}
-                            title="Primary Token"
+                            title="Primary Color"
                           />
                           <span
                             className="w-4 h-4 rounded-full border border-white/30 shadow-sm"
                             style={{ backgroundColor: t.colors.accent }}
-                            title="Accent Token"
+                            title="Accent Color"
                           />
                           <span
                             className="w-4 h-4 rounded-full border border-white/30 shadow-sm"
                             style={{ backgroundColor: t.colors.highlight }}
-                            title="Highlight Token"
+                            title="Highlight Color"
                           />
                         </div>
                       </div>
@@ -494,7 +514,7 @@ export default function ProfileModal() {
                 {(
                   [
                     { id: 'normal', label: 'Regular', scale: '100%' },
-                    { id: 'large', label: 'Large (Badi)', scale: '112%' },
+                    { id: 'large', label: 'Large', scale: '110%' },
                     { id: 'xlarge', label: 'Extra Large', scale: '120%' },
                   ] as Array<{ id: TextSize; label: string; scale: string }>
                 ).map((size) => (

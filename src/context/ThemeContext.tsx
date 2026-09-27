@@ -149,8 +149,8 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
   'los-santos': {
     id: 'los-santos',
     name: 'Los Santos Sunset Gold',
-    badge: '👑',
-    description: 'Iconic Vinewood golden hour, amber glow & luxury obsidian glass',
+    badge: 'GOLD',
+    description: 'Vinewood sunset gold & warm obsidian',
     colors: {
       background: '#0a0b10',
       surface: '#10121b',
@@ -164,8 +164,8 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
   'vice-neon': {
     id: 'vice-neon',
     name: 'Vice Neon Pulse',
-    badge: '🌆',
-    description: 'High-fashion hot coral & electric violet night club aura',
+    badge: 'NEON',
+    description: 'Vibrant hot rose & electric violet glow',
     colors: {
       background: '#080612',
       surface: '#120e1e',
@@ -179,8 +179,8 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
   'pacific-azure': {
     id: 'pacific-azure',
     name: 'Pacific Cobalt & Cyan',
-    badge: '🌊',
-    description: 'Refined California deep coastal royal cobalt & aqua horizon',
+    badge: 'COBALT',
+    description: 'Deep coastal cobalt & crisp aqua horizon',
     colors: {
       background: '#060b14',
       surface: '#0c1527',
@@ -194,8 +194,8 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
   'emerald-luxury': {
     id: 'emerald-luxury',
     name: 'Rockford Hills Emerald',
-    badge: '💎',
-    description: 'Vinewood Beverly luxury emerald with champagne gold accents',
+    badge: 'EMERALD',
+    description: 'Beverly Hills emerald with champagne gold',
     colors: {
       background: '#050e0b',
       surface: '#0a1c15',
@@ -209,8 +209,8 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
   'vice-dark': {
     id: 'vice-dark',
     name: 'Stealth Titanium Carbon',
-    badge: '⚡',
-    description: 'Ultra-clean monochrome obsidian with electric blue highlights',
+    badge: 'TITANIUM',
+    description: 'Monochrome obsidian with electric blue',
     colors: {
       background: '#07080b',
       surface: '#111318',
@@ -224,8 +224,8 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
   'vice-light': {
     id: 'vice-light',
     name: 'Daylight Coast Luxe',
-    badge: '☀️',
-    description: 'Pristine frosted glass daylight & rich sapphire ocean tones',
+    badge: 'DAYLIGHT',
+    description: 'Frosted crystal with rich sapphire ocean',
     colors: {
       background: '#f8fafc',
       surface: '#ffffff',
@@ -240,8 +240,8 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
   'vice-ocean': {
     id: 'vice-ocean',
     name: 'Los Santos Sunset Gold',
-    badge: '👑',
-    description: 'Iconic Vinewood golden hour, amber glow & luxury obsidian glass',
+    badge: 'GOLD',
+    description: 'Vinewood sunset gold & warm obsidian',
     colors: {
       background: '#0a0b10',
       surface: '#10121b',

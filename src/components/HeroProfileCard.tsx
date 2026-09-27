@@ -14,6 +14,7 @@ import {
   Layers,
   Activity,
   Terminal,
+  ArrowRight,
 } from 'lucide-react';
 import config from '../data/config';
 import { useTheme } from '../context/ThemeContext';
@@ -183,9 +184,10 @@ function DossierCard({
         </span>
         <button
           onClick={onCycle}
-          className="text-primary hover:underline font-bold"
+          className="text-primary hover:underline font-bold inline-flex items-center gap-1"
         >
-          NEXT HUD STYLE ➔
+          <span>NEXT HUD STYLE</span>
+          <ArrowRight className="w-3 h-3" />
         </button>
       </div>
     </div>
@@ -310,9 +312,10 @@ function CharacterWheelCard({
         <span>STATUS: OPEN FOR WORK</span>
         <button
           onClick={onCycle}
-          className="text-primary hover:underline font-bold"
+          className="text-primary hover:underline font-bold inline-flex items-center gap-1"
         >
-          NEXT HUD STYLE ➔
+          <span>NEXT HUD STYLE</span>
+          <ArrowRight className="w-3 h-3" />
         </button>
       </div>
     </div>
@@ -441,9 +444,10 @@ function LicenseCard({
         <span>EXPIRES: NEVER (CONTINUOUS)</span>
         <button
           onClick={onCycle}
-          className="text-primary hover:underline font-bold"
+          className="text-primary hover:underline font-bold inline-flex items-center gap-1"
         >
-          NEXT HUD STYLE ➔
+          <span>NEXT HUD STYLE</span>
+          <ArrowRight className="w-3 h-3" />
         </button>
       </div>
     </div>
@@ -567,9 +571,10 @@ function CompactHudCard({
         </span>
         <button
           onClick={onCycle}
-          className="text-primary hover:underline font-bold"
+          className="text-primary hover:underline font-bold inline-flex items-center gap-1"
         >
-          NEXT HUD STYLE ➔
+          <span>NEXT HUD STYLE</span>
+          <ArrowRight className="w-3 h-3" />
         </button>
       </div>
     </div>

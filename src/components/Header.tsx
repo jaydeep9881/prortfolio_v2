@@ -147,8 +147,14 @@ export default function Header({ theme: propTheme, setTheme: propSetTheme }: Hea
             className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] hover:border-primary/50 text-slate-200 transition-all duration-200 text-xs font-mono"
           >
             <Palette className="w-3.5 h-3.5 text-primary" />
-            <span className="hidden md:inline text-[11px] font-semibold text-primary">
-              {themeContext?.currentThemeConfig.badge || '🎨'}
+            <span
+              className="w-2 h-2 rounded-full border border-white/40 shadow-xs"
+              style={{
+                backgroundColor: themeContext?.currentThemeConfig.colors.primary || '#f59e0b',
+              }}
+            />
+            <span className="hidden md:inline text-[11px] font-semibold text-slate-200 tracking-wide">
+              {themeContext?.currentThemeConfig.badge || 'THEME'}
             </span>
           </button>
 

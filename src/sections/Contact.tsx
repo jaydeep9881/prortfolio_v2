@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   MapPin,
   MessageSquare,
+  ArrowUpRight,
 } from 'lucide-react';
 import { LinkedinIcon, GithubIcon } from '../components/BrandIcons';
 import config from '../data/config';
@@ -117,8 +118,9 @@ export default function Contact() {
                   </div>
                 </div>
               </div>
-              <span className="text-primary font-mono text-xs group-hover:translate-x-1 transition-transform">
-                CONNECT ➔
+              <span className="text-primary font-mono text-xs flex items-center gap-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
+                <span>CONNECT</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </span>
             </a>
 
@@ -142,8 +144,9 @@ export default function Contact() {
                   </div>
                 </div>
               </div>
-              <span className="text-primary font-mono text-xs group-hover:translate-x-1 transition-transform">
-                EXPLORE ➔
+              <span className="text-primary font-mono text-xs flex items-center gap-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
+                <span>EXPLORE</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </span>
             </a>
 
